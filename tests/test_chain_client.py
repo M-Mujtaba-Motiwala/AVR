@@ -30,3 +30,18 @@ def test_w3_rejects_partial_basic_auth_configuration(monkeypatch):
 
     with pytest.raises(chain.ChainError, match="requires both username and password"):
         chain._w3("https://rpc.example")
+
+
+def test_chain_info_reports_the_configured_rpc_endpoint(monkeypatch):
+    class DisconnectedWeb3:
+        @staticmethod
+        def is_connected():
+            return False
+
+    monkeypatch.setattr(chain, "_w3", lambda rpc_url=None: DisconnectedWeb3())
+
+    with pytest.raises(
+        chain.ChainError,
+        match=r"configured RPC endpoint at https://rpc\.example",
+    ):
+        chain.chain_info("https://rpc.example")

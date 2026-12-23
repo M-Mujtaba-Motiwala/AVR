@@ -815,7 +815,7 @@ with header_right:
         )
     else:
         st.markdown(
-            '<div class="top-status is-offline"><span class="status-dot"></span>Local registry offline</div>',
+            '<div class="top-status is-offline"><span class="status-dot"></span>Registry offline</div>',
             unsafe_allow_html=True,
         )
 render_flashes()
@@ -969,7 +969,7 @@ if active_view == "detect":
     with st.container(border=True):
         section_heading("03", "Registry state and actions")
         if contract is None:
-            st.warning(f"Local chain unavailable: {contract_error or 'registry contract is not configured'}.")
+            st.warning(f"Registry unavailable: {contract_error or 'registry contract is not configured'}.")
         elif any_onchain and existing_verdict is not None:
             registered = sum(1 for attestation in existing_atts if attestation.get("exists"))
             finalized = bool(existing_verdict["finalized"])
@@ -1188,7 +1188,7 @@ elif active_view == "audit":
     has_attestations = any(attestation.get("exists") for attestation in audit_attestations)
 
     if audit_contract is None:
-        st.error(f"Local chain unavailable: {audit_error or 'registry contract is not configured'}.")
+        st.error(f"Registry unavailable: {audit_error or 'registry contract is not configured'}.")
     elif not has_attestations:
         st.session_state.setdefault("_audit_status", {}).pop(int(audit_row), None)
         st.info("No on-chain attestation exists for this sample yet. Use Detect & Attest to record the detector votes first.")

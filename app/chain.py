@@ -1,4 +1,4 @@
-"""Thin web3.py client for the local Hardhat node and ThreatRegistry contract."""
+"""Thin web3.py client for the configured RPC endpoint and ThreatRegistry contract."""
 from __future__ import annotations
 
 import time
@@ -74,8 +74,9 @@ def chain_info(rpc_url: str | None = None) -> dict[str, Any]:
     w3 = _w3(rpc_url)
     if not w3.is_connected():
         raise ChainError(
-            f"Cannot reach local Hardhat node at {rpc_url or config.RPC_URL}. "
-            "Start it in another terminal with: cd chain && npx hardhat node"
+            f"Cannot reach configured RPC endpoint at {rpc_url or config.RPC_URL}. "
+            "For local Hardhat, start it with: cd chain && npx hardhat node. "
+            "For hosted access, configure an authenticated ngrok URL."
         )
     return {
         "connected": True,
@@ -92,7 +93,7 @@ def load_contract(w3: Web3 | None = None, address: str | None = None):
     contract_address = address or deployment["address"]
     client = w3 or _w3()
     if not client.is_connected():
-        raise ChainError(f"Cannot reach local Hardhat node at {config.RPC_URL}.")
+        raise ChainError(f"Cannot reach configured RPC endpoint at {config.RPC_URL}.")
     code = client.eth.get_code(Web3.to_checksum_address(contract_address))
     if not code:
         raise ChainError(
@@ -114,7 +115,7 @@ def deploy_registry(
     w3 = _w3(rpc_url)
     if not w3.is_connected():
         raise ChainError(
-            f"Cannot reach local Hardhat node at {rpc_url or config.RPC_URL}. "
+            f"Cannot reach configured RPC endpoint at {rpc_url or config.RPC_URL}. "
             "Start it in another terminal with: cd chain && npx hardhat node"
         )
     artifact = config.load_artifact()
