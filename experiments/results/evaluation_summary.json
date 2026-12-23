@@ -1,0 +1,15 @@
+{
+  "n_test": 26888,
+  "evaluated_at": "2026-12-22T19:00:08Z",
+  "test_touched_once": true,
+  "best_single_by_val_f1": "lightgbm",
+  "quorum_f1": 0.9943077327261581,
+  "disagreement": {
+    "unanimous": 26094,
+    "not_unanimous": 794,
+    "unanimous_pct": 0.970470098185064,
+    "quorum_errors": 130,
+    "quorum_false_positives": 25,
+    "quorum_false_negatives": 105
+  }
+}

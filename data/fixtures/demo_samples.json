@@ -1,0 +1,606 @@
+{
+  "dataset": "BODMAS",
+  "split": "held-out test (20%, seed 42)",
+  "generated_at": "2026-12-22T19:00:32Z",
+  "demo": [
+    {
+      "row_index": 95145,
+      "sample_hash": "b71ebc245411c1a0768dc22ee9629338a771c5eb8df02199fec3b617267f6c82",
+      "sha256": "b71ebc245411c1a0768dc22ee9629338a771c5eb8df02199fec3b617267f6c82",
+      "metadata_id": "b71ebc245411c1a0768dc22ee9629338a771c5eb8df02199fec3b617267f6c82",
+      "id_kind": "sha256",
+      "timestamp": "2020-05-30 22:51:13+00:00",
+      "family": "autoit",
+      "true_label": 1,
+      "true_label_name": "malicious",
+      "local_test_position": 1948,
+      "reason": "hero_malicious_unanimous",
+      "expected_detections": {
+        "lightgbm": {
+          "verdict": 1,
+          "probability": 0.999981512411259
+        },
+        "extratrees": {
+          "verdict": 1,
+          "probability": 0.9994860509832885
+        },
+        "logreg": {
+          "verdict": 1,
+          "probability": 0.9998730421066284
+        }
+      },
+      "expected_quorum": {
+        "verdict": 1,
+        "malicious_votes": 3,
+        "dissenting_detector_index": -1
+      },
+      "mean_probability": 0.9997802018337253,
+      "correct": true
+    },
+    {
+      "row_index": 81647,
+      "sample_hash": "6113ee7a236054282cf36dd42c23357c2067110da6b85f00ee72afb40fcfc570",
+      "sha256": "6113ee7a236054282cf36dd42c23357c2067110da6b85f00ee72afb40fcfc570",
+      "metadata_id": "6113ee7a236054282cf36dd42c23357c2067110da6b85f00ee72afb40fcfc570",
+      "id_kind": "sha256",
+      "timestamp": "2020-04-24 00:00:00+00:00",
+      "family": null,
+      "true_label": 0,
+      "true_label_name": "benign",
+      "local_test_position": 18023,
+      "reason": "hero_benign_unanimous",
+      "expected_detections": {
+        "lightgbm": {
+          "verdict": 0,
+          "probability": 1.8870610626425648e-07
+        },
+        "extratrees": {
+          "verdict": 0,
+          "probability": 0.0
+        },
+        "logreg": {
+          "verdict": 0,
+          "probability": 4.674771236778952e-09
+        }
+      },
+      "expected_quorum": {
+        "verdict": 0,
+        "malicious_votes": 0,
+        "dissenting_detector_index": -1
+      },
+      "mean_probability": 6.446029250034514e-08,
+      "correct": true
+    },
+    {
+      "row_index": 61093,
+      "sample_hash": "c5de32de63431de0af0e0f362427444b13ce4ac82c97efbc66d4f44cff9c7b68",
+      "sha256": "c5de32de63431de0af0e0f362427444b13ce4ac82c97efbc66d4f44cff9c7b68",
+      "metadata_id": "c5de32de63431de0af0e0f362427444b13ce4ac82c97efbc66d4f44cff9c7b68",
+      "id_kind": "sha256",
+      "timestamp": "2020-02-19 10:23:41+00:00",
+      "family": null,
+      "true_label": 0,
+      "true_label_name": "benign",
+      "local_test_position": 20869,
+      "reason": "two_of_three_split_correct",
+      "expected_detections": {
+        "lightgbm": {
+          "verdict": 0,
+          "probability": 0.007272254681213623
+        },
+        "extratrees": {
+          "verdict": 0,
+          "probability": 0.49483672943885654
+        },
+        "logreg": {
+          "verdict": 1,
+          "probability": 0.9987909197807312
+        }
+      },
+      "expected_quorum": {
+        "verdict": 0,
+        "malicious_votes": 1,
+        "dissenting_detector_index": 2
+      },
+      "mean_probability": 0.5002999679669338,
+      "correct": true
+    },
+    {
+      "row_index": 42525,
+      "sample_hash": "b3655a4d9cd1b8f978eff99844a5c95773c412349fd84934eb3712dc54879be6",
+      "sha256": "b3655a4d9cd1b8f978eff99844a5c95773c412349fd84934eb3712dc54879be6",
+      "metadata_id": "b3655a4d9cd1b8f978eff99844a5c95773c412349fd84934eb3712dc54879be6",
+      "id_kind": "sha256",
+      "timestamp": "2019-12-18 22:02:17+00:00",
+      "family": "berbew",
+      "true_label": 1,
+      "true_label_name": "malicious",
+      "local_test_position": 16318,
+      "reason": "second_malicious_different_family",
+      "expected_detections": {
+        "lightgbm": {
+          "verdict": 1,
+          "probability": 0.9999975898013967
+        },
+        "extratrees": {
+          "verdict": 1,
+          "probability": 0.9982510644019972
+        },
+        "logreg": {
+          "verdict": 1,
+          "probability": 0.9999998807907104
+        }
+      },
+      "expected_quorum": {
+        "verdict": 1,
+        "malicious_votes": 3,
+        "dissenting_detector_index": -1
+      },
+      "mean_probability": 0.9994161783313681,
+      "correct": true
+    },
+    {
+      "row_index": 130355,
+      "sample_hash": "7e8789f93786e722b5e0acf2561befb496debb85e563b0625b115f8906d541ce",
+      "sha256": "7e8789f93786e722b5e0acf2561befb496debb85e563b0625b115f8906d541ce",
+      "metadata_id": "7e8789f93786e722b5e0acf2561befb496debb85e563b0625b115f8906d541ce",
+      "id_kind": "sha256",
+      "timestamp": "2020-09-15 20:57:30+00:00",
+      "family": "wacatac",
+      "true_label": 1,
+      "true_label_name": "malicious",
+      "local_test_position": 3418,
+      "reason": "quorum_error_example",
+      "expected_detections": {
+        "lightgbm": {
+          "verdict": 0,
+          "probability": 0.22231265611362153
+        },
+        "extratrees": {
+          "verdict": 0,
+          "probability": 0.31771347244538584
+        },
+        "logreg": {
+          "verdict": 0,
+          "probability": 0.6987677812576294
+        }
+      },
+      "expected_quorum": {
+        "verdict": 0,
+        "malicious_votes": 0,
+        "dissenting_detector_index": -1
+      },
+      "mean_probability": 0.4129313032722122,
+      "correct": false
+    }
+  ],
+  "benchmark": {
+    "n": 50,
+    "benign": 25,
+    "malicious": 25,
+    "selection": "numpy default_rng(20261219), stratified 25 benign + 25 malicious, disjoint from demo/security",
+    "samples": [
+      {
+        "local_test_position": 446,
+        "row_index": 98320,
+        "sample_hash": "86322589869024c86a32bd64ad0cc08309b64e18a39c74457cfeee84bf973436",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 1347,
+        "row_index": 38134,
+        "sample_hash": "b015d002278b7d9c911baf0ce481d6319bdcd10cb6b504b34bbe401336b8eb1e",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 1766,
+        "row_index": 88408,
+        "sample_hash": "362a8714f642401d43487b095bc85f1b4dbacb96dfd2880c53f1bdf5f2d9aebf",
+        "true_label": 1,
+        "family": "vflooder"
+      },
+      {
+        "local_test_position": 2025,
+        "row_index": 21022,
+        "sample_hash": "0e0043376df99fd25abbb6d574ed6b7647ac30af33372ad6f68ce2dc174b8300",
+        "true_label": 1,
+        "family": "mocrt"
+      },
+      {
+        "local_test_position": 2426,
+        "row_index": 56124,
+        "sample_hash": "43ffb7a740843f8233b65312add22959f101bc0e6ab75a958228b05c398c1c67",
+        "true_label": 1,
+        "family": "musecador"
+      },
+      {
+        "local_test_position": 2485,
+        "row_index": 86620,
+        "sample_hash": "b02ec13e3b94e4281437bf321d3d2e6fe64b83524929a51f1d5766aee741abcb",
+        "true_label": 1,
+        "family": "banker"
+      },
+      {
+        "local_test_position": 3072,
+        "row_index": 115775,
+        "sample_hash": "296fe3f4501391f8bc68bf5773132fa586f442cc9b54d1b18da2c881c02da098",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 5145,
+        "row_index": 105349,
+        "sample_hash": "1edff9ca3641b26529a139e8b61d061e07d1850b1f00082d1da1cf98f05c9b0e",
+        "true_label": 1,
+        "family": "berbew"
+      },
+      {
+        "local_test_position": 5259,
+        "row_index": 43509,
+        "sample_hash": "1ee5553dd7c1a76b5d79db34b7fe2c020094a8b630c86f244541e4f0028fb8ff",
+        "true_label": 1,
+        "family": "wacatac"
+      },
+      {
+        "local_test_position": 5705,
+        "row_index": 99527,
+        "sample_hash": "1e7da454c17ad994391bc6289d494232b76e75b1bc4f9eafc2915fcec6123375",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 6598,
+        "row_index": 97956,
+        "sample_hash": "f1e863d53de999f9e3bae0e1ee6444576960dc40f4239207481a18fec4c322e7",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 7151,
+        "row_index": 121151,
+        "sample_hash": "a8cb21767df08b9d7484cb9f969b3dc8b68bb2dc787fe9e1f311147545f192dd",
+        "true_label": 1,
+        "family": "ceeinject"
+      },
+      {
+        "local_test_position": 7664,
+        "row_index": 50958,
+        "sample_hash": "628b0f5357cd2960306a1abb3f85cd0a812b30a89e56112179206269b55bb06c",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 7854,
+        "row_index": 110074,
+        "sample_hash": "de7ed7fcd4f88de2690442f332de112a1aeffbdc0b7344a9598b50998c07b529",
+        "true_label": 1,
+        "family": "blocker"
+      },
+      {
+        "local_test_position": 7919,
+        "row_index": 19605,
+        "sample_hash": "d61e76d4c5cd5c2c70951e031f1b08dd97b255fa4d9b52a4780502b67179f80e",
+        "true_label": 1,
+        "family": "puwaders"
+      },
+      {
+        "local_test_position": 7963,
+        "row_index": 9587,
+        "sample_hash": "cd95c5843a44a0c42209a54b58a5f1dcc8abba07e674d2b0b448ad87fd539316",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 8002,
+        "row_index": 132199,
+        "sample_hash": "1375558ba04a511d7c8d49ab74f7ed4cfc5875716b84881e8204676982676694",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 8093,
+        "row_index": 118421,
+        "sample_hash": "a8ef3311ac0c8747ba2f5aef3e475ad42fbc084ada7e6fb5060481a78c1a9cf2",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 8780,
+        "row_index": 86198,
+        "sample_hash": "a0e219a6726f68c9622f438f3917089e046afc377b9d5ea30af8cd1fe5203c53",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 9684,
+        "row_index": 54413,
+        "sample_hash": "529987216425db355d8ae420b474b904fdda8b1aace465088e4fb88b3e3f7dd1",
+        "true_label": 1,
+        "family": "mira"
+      },
+      {
+        "local_test_position": 10296,
+        "row_index": 108287,
+        "sample_hash": "43803792761a937c910b3eabb81058800310730a56dde46dd51d869a9901a241",
+        "true_label": 1,
+        "family": "drolnux"
+      },
+      {
+        "local_test_position": 10797,
+        "row_index": 53101,
+        "sample_hash": "33741718a8722605f492d1458c35c248a3e04548ef1a9c9cf81471273f8bc170",
+        "true_label": 1,
+        "family": "small"
+      },
+      {
+        "local_test_position": 11290,
+        "row_index": 41471,
+        "sample_hash": "7df155e2eab66fdc755ec2c85c8f4a64dbbf2c96d8872a5e8541fb29d0f0146e",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 11839,
+        "row_index": 26893,
+        "sample_hash": "b7a7b683f8606fe6f00731ee494bf8496e7c1f48098cabcfc8253cc4a91ac662",
+        "true_label": 1,
+        "family": "upatre"
+      },
+      {
+        "local_test_position": 12006,
+        "row_index": 69435,
+        "sample_hash": "09e3b374413019fd3623baa0020fb461634a43b074f1885a12d5f0f49bab2187",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 12363,
+        "row_index": 62853,
+        "sample_hash": "89c72d31f05e4a3eb46c1851cba7e0af366fb1cb929dd8663a8dccff9b9f6f2e",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 12581,
+        "row_index": 123241,
+        "sample_hash": "d504874b2c5d7df771903adc72361438733a31187e75aa447edf058671f836cd",
+        "true_label": 1,
+        "family": "ceeinject"
+      },
+      {
+        "local_test_position": 12950,
+        "row_index": 52592,
+        "sample_hash": "155eab8c3191a37c3743791433b77a08bcf6124839e281e9d5c2c933dbdc0837",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 12987,
+        "row_index": 101628,
+        "sample_hash": "5db9d84f8662ac9b0097db35cd8879aef213896c37e5baf93b6d99e840447f63",
+        "true_label": 1,
+        "family": "sfone"
+      },
+      {
+        "local_test_position": 13021,
+        "row_index": 43079,
+        "sample_hash": "66e4ce3717b3bafbcd48814d1f28ed8e0e184ba885f7e2b8d351e404f33c25f3",
+        "true_label": 1,
+        "family": "small"
+      },
+      {
+        "local_test_position": 15288,
+        "row_index": 86318,
+        "sample_hash": "7d56a31e716a9f4f50f342207ffc4eb2c1f3563eb03e483557ea3d45231c838e",
+        "true_label": 1,
+        "family": "xorist"
+      },
+      {
+        "local_test_position": 15420,
+        "row_index": 41992,
+        "sample_hash": "feb93c363d00f66fffe9bf21b8673879ccb4102a5beb5bab44e33712d2c7f540",
+        "true_label": 1,
+        "family": "mira"
+      },
+      {
+        "local_test_position": 15681,
+        "row_index": 79667,
+        "sample_hash": "56db221fa2a906deabdc0cd309f1bbc0f95dbd5957040b2819e865a20bfb017a",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 16410,
+        "row_index": 77161,
+        "sample_hash": "7c0adc0ee65058ff5d1fb5d6eb78cbf21c46f3e028b72fae31db2e41577fdd3f",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 18267,
+        "row_index": 73774,
+        "sample_hash": "3ce46a098d3b508f61ff5465203cb3c9fdb1e2c09d8901bd79712f4c8dedbf6d",
+        "true_label": 1,
+        "family": "mira"
+      },
+      {
+        "local_test_position": 18307,
+        "row_index": 92421,
+        "sample_hash": "07e43fbd2627f3fa9c3729c87568a904b7dd9aae469a3f7b677cae8ab6c39469",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 18334,
+        "row_index": 22420,
+        "sample_hash": "bb7a4171891ba3a4c3a51bf7dbbfe36cdbb113f84741aa70571af5eeb9d5cfec",
+        "true_label": 1,
+        "family": "wacatac"
+      },
+      {
+        "local_test_position": 18872,
+        "row_index": 27665,
+        "sample_hash": "848605db1e2bb6727610e5a9bcb120febaf4b9d39b5e26b174ca1956f27b43ea",
+        "true_label": 1,
+        "family": "vobfus"
+      },
+      {
+        "local_test_position": 18977,
+        "row_index": 4558,
+        "sample_hash": "a2944d232608c8cc95f7e02d4c2855e30aae60ab4e23e52c9989dbadf94638a3",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 19740,
+        "row_index": 120091,
+        "sample_hash": "2753eb4112dca2d09d073bdd8f9180a7f1f892654851a6350971b8ab88ea1fd7",
+        "true_label": 1,
+        "family": "mintluks"
+      },
+      {
+        "local_test_position": 20486,
+        "row_index": 91628,
+        "sample_hash": "e6b6d46c3890d93f682a09e2a17f85c22af149bf9a689e098252f29e1549b82b",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 20653,
+        "row_index": 112133,
+        "sample_hash": "219e6ef32a4c78de15112a5d1f14dd2f364ad1903bcff7f53ead3d054a067225",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 21848,
+        "row_index": 116641,
+        "sample_hash": "38f0c40320956ae78bc313850a13f3ce01303818902a13458730b6cc1fe8948f",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 23632,
+        "row_index": 23507,
+        "sample_hash": "ce03632b9851743d83cea244b39d8a70dd5cc9fc62956b1074679c4e14ca8ae4",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 24370,
+        "row_index": 19048,
+        "sample_hash": "18f6e65ba46f5cb58c61b7e048e1c2152e8b3229f49ad9f9b839a4b8d9f29191",
+        "true_label": 1,
+        "family": "bobax"
+      },
+      {
+        "local_test_position": 25440,
+        "row_index": 78468,
+        "sample_hash": "9b1c0ee99714066a98cb26ec2c9bc65776dfd2174397d5b6fccb0493240046b2",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 25781,
+        "row_index": 32528,
+        "sample_hash": "bee58172154ae2ebbf2f90fdf0b41e5f2fe3480a2eea265e2fbe1bbc76ac34d8",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 25852,
+        "row_index": 94774,
+        "sample_hash": "5de3b3a379ceef86ecb9f2c1e3f118671c6efb4ce4990ae979e145289da9c204",
+        "true_label": 1,
+        "family": "wacatac"
+      },
+      {
+        "local_test_position": 25863,
+        "row_index": 4099,
+        "sample_hash": "9b5b975b52e094fd2616419f050cd27d70cc21605211c22003eca74fa79d2a1c",
+        "true_label": 0,
+        "family": null
+      },
+      {
+        "local_test_position": 25869,
+        "row_index": 130288,
+        "sample_hash": "16138125a674fe2d3780b5ad72c1c480a13d2505f5c67cf44aef69ffa1a0460f",
+        "true_label": 1,
+        "family": "tofsee"
+      }
+    ]
+  },
+  "security": {
+    "rogue_honest_benign": {
+      "row_index": 128576,
+      "sample_hash": "efa82368324e53a4749a44e3a1969110bc139625b28140546eaeaf9d8a2483ac",
+      "sha256": "efa82368324e53a4749a44e3a1969110bc139625b28140546eaeaf9d8a2483ac",
+      "metadata_id": "efa82368324e53a4749a44e3a1969110bc139625b28140546eaeaf9d8a2483ac",
+      "id_kind": "sha256",
+      "timestamp": "2020-09-10 00:00:00+00:00",
+      "family": null,
+      "true_label": 0,
+      "true_label_name": "benign",
+      "local_test_position": 2282,
+      "reason": "two_honest_benign_vs_one_lying_detector",
+      "expected_detections": {
+        "lightgbm": {
+          "verdict": 0,
+          "probability": 2.7076645944540285e-07
+        },
+        "extratrees": {
+          "verdict": 0,
+          "probability": 0.0
+        },
+        "logreg": {
+          "verdict": 0,
+          "probability": 3.3633502649621505e-09
+        }
+      },
+      "expected_quorum": {
+        "verdict": 0,
+        "malicious_votes": 0,
+        "dissenting_detector_index": -1
+      },
+      "mean_probability": 9.137660323678834e-08,
+      "correct": true
+    },
+    "split_third_offline": {
+      "row_index": 14876,
+      "sample_hash": "5e21088dd6f1bb5e0d9801227b5497f56c79f0c8b1107d69e27ee0f12e9d344b",
+      "sha256": "5e21088dd6f1bb5e0d9801227b5497f56c79f0c8b1107d69e27ee0f12e9d344b",
+      "metadata_id": "5e21088dd6f1bb5e0d9801227b5497f56c79f0c8b1107d69e27ee0f12e9d344b",
+      "id_kind": "sha256",
+      "timestamp": "2019-09-01 21:52:32+00:00",
+      "family": "dynamer",
+      "true_label": 1,
+      "true_label_name": "malicious",
+      "local_test_position": 42,
+      "reason": "first_two_detectors_disagree_third_offline",
+      "expected_detections": {
+        "lightgbm": {
+          "verdict": 1,
+          "probability": 0.9927798184932044
+        },
+        "extratrees": {
+          "verdict": 0,
+          "probability": 0.2837130551913352
+        },
+        "logreg": {
+          "verdict": 0,
+          "probability": 0.6492327451705933
+        }
+      },
+      "expected_quorum": {
+        "verdict": 0,
+        "malicious_votes": 1,
+        "dissenting_detector_index": 0
+      },
+      "mean_probability": 0.6419085396183776,
+      "correct": false
+    }
+  },
+  "all_disjoint": true
+}

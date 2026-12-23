@@ -1,0 +1,354 @@
+{
+  "generated_at": "2026-12-18T20:39:58Z",
+  "started_at": "2026-12-18T20:39:43Z",
+  "n_samples": 50,
+  "sample_selection": {
+    "source": "data/fixtures/demo_samples.json benchmark section",
+    "benign": 25,
+    "malicious": 25,
+    "order": "deterministic fixture order, identical for both modes"
+  },
+  "environment": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.13.2",
+    "numpy": "2.5.5",
+    "cpu_logical_cores": 8,
+    "hardhat": "3.25.0",
+    "solidity": "0.8.39",
+    "web3_py": "8.0.0",
+    "chain_id": 31337,
+    "rpc_url": "http://127.0.0.1:8545",
+    "contract_address": "0xa513E6E4b8f2a923D98304ec87F64353C4D5C853",
+    "automine": true,
+    "deployment_gas_used": 1089424,
+    "contract_creation_bytecode_bytes": 5730,
+    "contract_deployed_bytecode_bytes": 4287
+  },
+  "protocol": {
+    "quorum": "2-of-3",
+    "attestations_per_sample": 3,
+    "query_repeats_per_sample": 25,
+    "ml_and_evidence_preparation_seconds": 9.39966370000002,
+    "detection_latency_seconds_incl_evidence_excluded": {
+      "n": 50,
+      "mean": 0.17864147800002683,
+      "median": 0.07286045000023478,
+      "p95": 0.146445319999907,
+      "min": 0.05983719999994719,
+      "max": 5.207464600000094
+    },
+    "note": "ML inference and evidence preparation are performed before timing in both modes. On-chain confirmation_seconds is measured from RPC send to mined receipt; latency_seconds also includes eth_estimateGas. Centralized writes are local SQLite transactions. Throughput covers the whole sequential pass including service mirror updates and final reads. Hardhat automine is a single-node local testbed, not a public network."
+  },
+  "onchain": {
+    "transactions": 150,
+    "finalized_samples": 50,
+    "attestation_gas": {
+      "overall": {
+        "n": 150,
+        "mean": 132141.02,
+        "median": 128510.0,
+        "p95": 142678.0,
+        "min": 125221.0,
+        "max": 142678.0
+      },
+      "by_position": [
+        {
+          "position": 1,
+          "label": "first",
+          "gas_used": {
+            "n": 50,
+            "mean": 142663.68,
+            "median": 142656.0,
+            "p95": 142678.0,
+            "min": 142644.0,
+            "max": 142678.0
+          }
+        },
+        {
+          "position": 2,
+          "label": "second",
+          "gas_used": {
+            "n": 50,
+            "mean": 128452.08,
+            "median": 128507.5,
+            "p95": 128522.0,
+            "min": 125578.0,
+            "max": 128522.0
+          }
+        },
+        {
+          "position": 3,
+          "label": "third",
+          "gas_used": {
+            "n": 50,
+            "mean": 125307.3,
+            "median": 125235.0,
+            "p95": 125257.0,
+            "min": 125221.0,
+            "max": 128522.0
+          }
+        }
+      ],
+      "finalizing_tx": {
+        "n": 50,
+        "mean": 128510.96,
+        "median": 128510.0,
+        "p95": 128522.0,
+        "min": 128481.0,
+        "max": 128522.0
+      },
+      "non_finalizing_tx": {
+        "n": 100,
+        "mean": 133956.05,
+        "median": 134111.0,
+        "p95": 142678.0,
+        "min": 125221.0,
+        "max": 142678.0
+      }
+    },
+    "gas_per_sample": {
+      "n": 50,
+      "mean": 396423.06,
+      "median": 396413.0,
+      "p95": 396440.0,
+      "min": 396356.0,
+      "max": 396756.0
+    },
+    "confirmation_latency_seconds": {
+      "overall": {
+        "n": 150,
+        "mean": 0.01148876333334556,
+        "median": 0.011169150000114314,
+        "p95": 0.014307085000041294,
+        "min": 0.009378600000218285,
+        "max": 0.020069100000000617
+      },
+      "including_gas_estimate": {
+        "n": 150,
+        "mean": 0.018433179333342195,
+        "median": 0.017631250000249565,
+        "p95": 0.02270449000004646,
+        "min": 0.015127300000131072,
+        "max": 0.03430929999967702
+      },
+      "by_position": [
+        {
+          "position": 1,
+          "label": "first",
+          "confirmation_seconds": {
+            "n": 50,
+            "mean": 0.011675253999992492,
+            "median": 0.011191400000143403,
+            "p95": 0.01453956000002563,
+            "min": 0.009453900000153226,
+            "max": 0.020069100000000617
+          }
+        },
+        {
+          "position": 2,
+          "label": "second",
+          "confirmation_seconds": {
+            "n": 50,
+            "mean": 0.011502376000007643,
+            "median": 0.01121629999988727,
+            "p95": 0.013790270000026793,
+            "min": 0.009378600000218285,
+            "max": 0.014714100000219332
+          }
+        },
+        {
+          "position": 3,
+          "label": "third",
+          "confirmation_seconds": {
+            "n": 50,
+            "mean": 0.011288660000036543,
+            "median": 0.011080549999860523,
+            "p95": 0.013767289999714194,
+            "min": 0.009472700000060286,
+            "max": 0.016555300000163697
+          }
+        }
+      ]
+    },
+    "time_to_verdict_seconds": {
+      "n": 50,
+      "mean": 0.0329993160000322,
+      "median": 0.031208200000037323,
+      "p95": 0.039685760000224946,
+      "min": 0.02895910000006552,
+      "max": 0.05613369999991846
+    },
+    "sample_pass_seconds": {
+      "n": 50,
+      "mean": 0.06188216800000191,
+      "median": 0.05936025000005429,
+      "p95": 0.07096924999993917,
+      "min": 0.05527879999999641,
+      "max": 0.09107749999975567
+    },
+    "sequential_pass_seconds": 4.51646669999991,
+    "throughput_samples_per_second": 11.070600830512268,
+    "query_latency_seconds": {
+      "method": "ThreatRegistry.getVerdict eth_call on local node",
+      "n_calls": 1250,
+      "latency": {
+        "n": 1250,
+        "mean": 0.005940788719997727,
+        "median": 0.0058590500000264,
+        "p95": 0.0067596899998306976,
+        "min": 0.004790099999809172,
+        "max": 0.029618699999900855
+      }
+    },
+    "storage": {
+      "evm_storage_bytes_per_attestation": 128,
+      "evm_storage_bytes_per_verdict": 32,
+      "evm_storage_bytes_per_sample": 416,
+      "storage_basis": "Solidity struct packing: 4 slots per Attestation + 1 slot per Verdict; excludes logs/receipts",
+      "offchain_evidence_bytes_per_attestation": {
+        "n": 150,
+        "mean": 353.46,
+        "median": 353.0,
+        "p95": 359.0,
+        "min": 346.0,
+        "max": 359.0
+      },
+      "offchain_evidence_bytes_per_sample": {
+        "n": 50,
+        "mean": 1060.38,
+        "median": 1061.0,
+        "p95": 1067.0,
+        "min": 1053.0,
+        "max": 1069.0
+      }
+    },
+    "hypothetical_fee": {
+      "assumption_gas_price_gwei": 20.0,
+      "assumption_eth_usd": 3000.0,
+      "mean_gas_per_sample": 396423.06,
+      "mean_eth_per_sample": 0.0079284612,
+      "mean_usd_per_sample": 23.785383600000003,
+      "usd_per_1000_samples": 23785.383600000005,
+      "disclaimer": "Illustrative converted cost only; local Hardhat fees are not real public-chain fees.",
+      "observed_local_effective_gas_price_wei_mean": null
+    }
+  },
+  "centralized": {
+    "registry": "single trusted operator, SQLite summary/attestations",
+    "attestation_write_latency_seconds": {
+      "overall": {
+        "n": 150,
+        "mean": 0.0009740093333433227,
+        "median": 0.0007426999998187966,
+        "p95": 0.0009470149998151099,
+        "min": 0.0006980000002840825,
+        "max": 0.030949899999995978
+      },
+      "by_position": [
+        {
+          "position": 1,
+          "label": "first",
+          "latency_seconds": {
+            "n": 50,
+            "mean": 0.001402330000009897,
+            "median": 0.0007639999998900748,
+            "p95": 0.0010047899999335638,
+            "min": 0.0007157999998526066,
+            "max": 0.030949899999995978
+          }
+        },
+        {
+          "position": 2,
+          "label": "second",
+          "latency_seconds": {
+            "n": 50,
+            "mean": 0.0007632460000058927,
+            "median": 0.0007341000000451459,
+            "p95": 0.0009130149999009516,
+            "min": 0.0007034999998722924,
+            "max": 0.001226200000019162
+          }
+        },
+        {
+          "position": 3,
+          "label": "third",
+          "latency_seconds": {
+            "n": 50,
+            "mean": 0.0007564520000141783,
+            "median": 0.0007306500001504901,
+            "p95": 0.0008610800003452822,
+            "min": 0.0006980000002840825,
+            "max": 0.0012560000000121363
+          }
+        }
+      ]
+    },
+    "finalize_write_latency_seconds": {
+      "n": 50,
+      "mean": 0.0021744419999777166,
+      "median": 0.0021297499999946012,
+      "p95": 0.0023160999999618068,
+      "min": 0.0020645999998123443,
+      "max": 0.0035625000000436557
+    },
+    "time_to_verdict_seconds": {
+      "n": 50,
+      "mean": 0.005113578000000416,
+      "median": 0.004431100000147126,
+      "p95": 0.004837930000098822,
+      "min": 0.004221199999847158,
+      "max": 0.0350296999999955
+    },
+    "sequential_pass_seconds": 0.39777139999978317,
+    "throughput_samples_per_second": 125.70033944126514,
+    "query_latency_seconds": {
+      "method": "SQLite SELECT of served verdict summary row",
+      "n_calls": 1250,
+      "latency": {
+        "n": 1250,
+        "mean": 0.0006915785600056551,
+        "median": 0.0006785000000490982,
+        "p95": 0.0007589549998783696,
+        "min": 0.0006491999997706444,
+        "max": 0.0016026000002966612
+      }
+    },
+    "storage": {
+      "gas_used": 0,
+      "sqlite_db_bytes_empty_schema": 53248,
+      "sqlite_db_bytes_after_including_wal": 110592,
+      "sqlite_db_bytes_after_main_file": 77824,
+      "sqlite_wal_bytes_after": 0,
+      "sqlite_db_incremental_bytes_total": 57344,
+      "sqlite_db_incremental_bytes_per_sample": 1146.88,
+      "storage_basis": "SQLite main database + WAL + SHM after PRAGMA wal_checkpoint(TRUNCATE); empty-schema size subtracted",
+      "offchain_evidence_bytes_per_attestation": {
+        "n": 150,
+        "mean": 353.46,
+        "median": 353.0,
+        "p95": 359.0,
+        "min": 346.0,
+        "max": 359.0
+      },
+      "offchain_evidence_bytes_per_sample": {
+        "n": 50,
+        "mean": 1060.38,
+        "median": 1061.0,
+        "p95": 1067.0,
+        "min": 1053.0,
+        "max": 1069.0
+      }
+    }
+  },
+  "verification_sanity_check": {
+    "failed": 0,
+    "checked": 50
+  },
+  "comparison": {
+    "onchain_vs_central_median_ttv_ratio": 7.042991582000207,
+    "central_vs_onchain_throughput_ratio": 11.354427945303184,
+    "onchain_mean_gas_per_sample": 396423.06,
+    "central_gas_per_sample": 0,
+    "onchain_query_median_vs_central_query_median_ratio": 8.635298451882717
+  }
+}

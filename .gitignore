@@ -1,0 +1,38 @@
+# --- Python ---
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# --- Data (never commit raw datasets, binaries, or derived feature matrices) ---
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# --- Trained models (regenerate with scripts/train_models.py) ---
+models/*
+!models/.gitkeep
+!models/model_card.md
+
+# --- Runtime off-chain registry state ---
+offchain/*
+!offchain/.gitkeep
+
+# --- Generated deployment config (recreate with chain/scripts/deploy.ts) ---
+deployments/localhost.json
+
+# --- Node / Hardhat ---
+chain/node_modules/
+chain/artifacts/
+chain/cache/
+chain/coverage/
+chain/typechain-types/
+chain/ignition/deployments/
+
+# --- Misc ---
+.env
+*.log
+.DS_Store
+Thumbs.db

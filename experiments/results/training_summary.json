@@ -1,0 +1,42 @@
+{
+  "thresholds": {
+    "lightgbm": {
+      "threshold": 0.43,
+      "f1": 0.997814494273975,
+      "fpr": 0.000388903292714545,
+      "precision": 0.9994746059544658,
+      "recall": 0.9961598882876592,
+      "constraint_met": true,
+      "max_fpr": 0.01,
+      "fallback_reason": null
+    },
+    "extratrees": {
+      "threshold": 0.506,
+      "f1": 0.9919312401333099,
+      "fpr": 0.00233341975628727,
+      "precision": 0.9968270756213644,
+      "recall": 0.9870832606039448,
+      "constraint_met": true,
+      "max_fpr": 0.01,
+      "fallback_reason": null
+    },
+    "logreg": {
+      "threshold": 0.8250000000000001,
+      "f1": 0.9663401602849511,
+      "fpr": 0.009722582317863625,
+      "precision": 0.9863661152517724,
+      "recall": 0.9471111886891255,
+      "constraint_met": true,
+      "max_fpr": 0.01,
+      "fallback_reason": null
+    }
+  },
+  "timings": {
+    "lightgbm_train_seconds": 143.5553645999753,
+    "extratrees_train_seconds": 199.16279090000899,
+    "logreg_train_seconds": 4.560029399988707
+  },
+  "lightgbm_best_iteration": 468,
+  "logreg_feature_count": 300,
+  "trained_at": "2026-12-22T18:59:54Z"
+}

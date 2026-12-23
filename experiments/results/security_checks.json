@@ -1,0 +1,340 @@
+{
+  "generated_at": "2026-12-18T20:35:01Z",
+  "environment": {
+    "chain_id": 31337,
+    "contract_address": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+    "deployment_tx": "0xb69244dd87860d0503bb948631302321e54894c80bbef74ce012b092f444be52",
+    "automine": true
+  },
+  "main_sample": {
+    "row_index": 95145,
+    "sample_hash": "b71ebc245411c1a0768dc22ee9629338a771c5eb8df02199fec3b617267f6c82",
+    "true_label": "malicious",
+    "family": "autoit",
+    "onchain_verdict": {
+      "finalized": true,
+      "verdict": 1,
+      "raw_verdict": 1,
+      "verdict_label": "malicious",
+      "malicious_votes": 3,
+      "benign_votes": 0,
+      "finalized_at": 1797626102
+    },
+    "initial_verification_ok": true
+  },
+  "checks": [
+    {
+      "id": "T1",
+      "name": "Unregistered account calls attest",
+      "expected": "Transaction reverts; on-chain state unchanged.",
+      "reverted": true,
+      "revert_reason": "Reverted: not detector",
+      "state_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "T2",
+      "name": "Registered detector attests twice for the same sample",
+      "expected": "Second transaction reverts; stored attestation and verdict unchanged.",
+      "reverted": true,
+      "revert_reason": "Reverted: already attested",
+      "state_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "T3",
+      "name": "Edit stored evidence JSON after on-chain attestation",
+      "expected": "On-chain verdict unchanged; verifier recomputes keccak256 and flags mismatch.",
+      "tamper": {
+        "tampered_file": "E:\\OpenCode Projects\\Blockchain\\offchain\\evidence\\b71ebc245411c1a0768dc22ee9629338a771c5eb8df02199fec3b617267f6c82\\lightgbm.json",
+        "field": "p_malicious_bps",
+        "before": 10000,
+        "after": 136
+      },
+      "verification_ok_after_tamper": false,
+      "issue_codes": [
+        "evidence_hash_mismatch"
+      ],
+      "chain_state_unchanged": true,
+      "chain_verdict_still": {
+        "finalized": true,
+        "verdict": 1,
+        "raw_verdict": 1,
+        "verdict_label": "malicious",
+        "malicious_votes": 3,
+        "benign_votes": 0,
+        "finalized_at": 1797626102
+      },
+      "restored": [
+        "evidence:lightgbm"
+      ],
+      "verification_ok_after_restore": true,
+      "passed": true
+    },
+    {
+      "id": "T4",
+      "name": "Edit off-chain summary verdict",
+      "expected": "On-chain record unchanged; AVR verifier flags off-chain summary mismatch. The centralized baseline serves its altered summary without detection.",
+      "tamper": {
+        "before_verdict": 1,
+        "after_verdict": 0
+      },
+      "verification_ok_after_tamper": false,
+      "issue_codes": [
+        "offchain_summary_mismatch"
+      ],
+      "chain_state_unchanged": true,
+      "restored": [
+        "summary"
+      ],
+      "verification_ok_after_restore": true,
+      "centralized_baseline": {
+        "served_before": 1,
+        "served_after_tamper": 0,
+        "implied_by_its_own_attestation_rows": 1,
+        "inconsistent": true,
+        "detected_by_baseline": false,
+        "restored_audit": {
+          "served": {
+            "sample_hash": "b71ebc245411c1a0768dc22ee9629338a771c5eb8df02199fec3b617267f6c82",
+            "row_index": 95145,
+            "finalized": true,
+            "verdict": 1,
+            "verdict_label": "malicious",
+            "malicious_votes": 3,
+            "benign_votes": 0,
+            "finalized_at": 1797626098,
+            "updated_at": 1797626099
+          },
+          "attestation_votes": {
+            "malicious": 3,
+            "benign": 0
+          },
+          "implied_verdict": 1,
+          "implied_finalized": true,
+          "inconsistent": false,
+          "note": "The baseline serves whatever is in its mutable summary table. It has no independent anchor to detect this change."
+        },
+        "tamper_detail": {
+          "before": {
+            "sample_hash": "b71ebc245411c1a0768dc22ee9629338a771c5eb8df02199fec3b617267f6c82",
+            "row_index": 95145,
+            "finalized": true,
+            "verdict": 1,
+            "verdict_label": "malicious",
+            "malicious_votes": 3,
+            "benign_votes": 0,
+            "finalized_at": 1797626098,
+            "updated_at": 1797626098
+          },
+          "after": {
+            "sample_hash": "b71ebc245411c1a0768dc22ee9629338a771c5eb8df02199fec3b617267f6c82",
+            "row_index": 95145,
+            "finalized": true,
+            "verdict": 0,
+            "verdict_label": "benign",
+            "malicious_votes": 3,
+            "benign_votes": 0,
+            "finalized_at": 1797626098,
+            "updated_at": 1797626099
+          }
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "T5",
+      "name": "Delete an off-chain evidence file",
+      "expected": "Verifier fails closed and reports missing evidence; on-chain verdict is unchanged.",
+      "deleted_file": "E:\\OpenCode Projects\\Blockchain\\offchain\\evidence\\b71ebc245411c1a0768dc22ee9629338a771c5eb8df02199fec3b617267f6c82\\extratrees.json",
+      "verification_ok_after_delete": false,
+      "issue_codes": [
+        "missing_evidence"
+      ],
+      "chain_verdict_still": {
+        "finalized": true,
+        "verdict": 1,
+        "raw_verdict": 1,
+        "verdict_label": "malicious",
+        "malicious_votes": 3,
+        "benign_votes": 0,
+        "finalized_at": 1797626102
+      },
+      "verification_ok_after_restore": true,
+      "passed": true
+    },
+    {
+      "id": "T6",
+      "name": "One detector lies; the other two are honest",
+      "expected": "No verdict after lying + one honest vote (1-1); the second honest vote finalises the benign 2-of-1 majority; the rogue claim remains on-chain for audit.",
+      "sample": {
+        "row_index": 128576,
+        "sample_hash": "efa82368324e53a4749a44e3a1969110bc139625b28140546eaeaf9d8a2483ac",
+        "true_label": "benign"
+      },
+      "sequence": [
+        {
+          "step": "rogue lightgbm attests malicious",
+          "tx_hash": "0x2c6fb8fb34217f758448e1c2660b88fc8c73cc36a44f815ad6eedf3d1c701a3a",
+          "verdict_state": {
+            "finalized": false,
+            "verdict": null,
+            "raw_verdict": 0,
+            "verdict_label": "unfinalized",
+            "malicious_votes": 1,
+            "benign_votes": 0,
+            "finalized_at": 0
+          }
+        },
+        {
+          "step": "honest extratrees attests benign",
+          "tx_hash": "0x8d5a2a2aff5ca9f45d3cd22d3a5b31fd7f47bc81b15f7b88475d4ecb81aa2a36",
+          "verdict_state": {
+            "finalized": false,
+            "verdict": null,
+            "raw_verdict": 0,
+            "verdict_label": "unfinalized",
+            "malicious_votes": 1,
+            "benign_votes": 1,
+            "finalized_at": 0
+          }
+        },
+        {
+          "step": "honest logreg attests benign",
+          "tx_hash": "0x795771dba36920f2426a5c2e57e20b8f4d4e299929e4d5bdaccdc3a9d1cfaee2",
+          "verdict_state": {
+            "finalized": true,
+            "verdict": 0,
+            "raw_verdict": 0,
+            "verdict_label": "benign",
+            "malicious_votes": 1,
+            "benign_votes": 2,
+            "finalized_at": 1797626107
+          }
+        }
+      ],
+      "all_three_attestations_recorded": true,
+      "final_verdict": {
+        "finalized": true,
+        "verdict": 0,
+        "raw_verdict": 0,
+        "verdict_label": "benign",
+        "malicious_votes": 1,
+        "benign_votes": 2,
+        "finalized_at": 1797626107
+      },
+      "dishonest_detector": "lightgbm",
+      "dishonest_claim_evidence": {
+        "schema_version": 1,
+        "sample_sha256": "efa82368324e53a4749a44e3a1969110bc139625b28140546eaeaf9d8a2483ac",
+        "row_index": 128576,
+        "detector_id": "lightgbm",
+        "model_id": "lightgbm-v1",
+        "p_malicious_bps": 9900,
+        "threshold_bps": 4300,
+        "verdict": 1,
+        "confidence_bps": 9900,
+        "feature_source": "BODMAS static feature vector (2381 dims); no binary handled",
+        "generated_at": 1797626099
+      },
+      "verification_ok": true,
+      "note": "The verifier confirms that each on-chain claim matches its committed evidence; it does not (and cannot) prove a detector's honesty. Safety here relies on 2 of 3 detectors being honest, which is the stated trust assumption.",
+      "passed": true
+    },
+    {
+      "id": "T7",
+      "name": "Third detector offline; remaining two split 1-1",
+      "expected": "No verdict is finalised on-chain (safety over liveness); integrity verification still passes. A centralized operator can still write and serve a verdict directly.",
+      "sample": {
+        "row_index": 14876,
+        "sample_hash": "5e21088dd6f1bb5e0d9801227b5497f56c79f0c8b1107d69e27ee0f12e9d344b",
+        "true_label": "malicious"
+      },
+      "sequence": [
+        {
+          "step": "detector 0 attests",
+          "detector_id": "lightgbm",
+          "verdict": 1,
+          "tx_hash": "0x5d03826d046f03ab84e717a3dd239fe77a687f19b4cde41d805e1529ba0f60fa",
+          "verdict_state": {
+            "finalized": false,
+            "verdict": null,
+            "raw_verdict": 0,
+            "verdict_label": "unfinalized",
+            "malicious_votes": 1,
+            "benign_votes": 0,
+            "finalized_at": 0
+          }
+        },
+        {
+          "step": "detector 1 attests opposite verdict",
+          "detector_id": "extratrees",
+          "verdict": 0,
+          "tx_hash": "0x38954610dee57bf1c0527d5c0deacb36c3ca9964595a5a0de8e02c0e7e88400b",
+          "verdict_state": {
+            "finalized": false,
+            "verdict": null,
+            "raw_verdict": 0,
+            "verdict_label": "unfinalized",
+            "malicious_votes": 1,
+            "benign_votes": 1,
+            "finalized_at": 0
+          }
+        }
+      ],
+      "third_detector_attested": false,
+      "final_verdict": {
+        "finalized": false,
+        "verdict": null,
+        "raw_verdict": 0,
+        "verdict_label": "unfinalized",
+        "malicious_votes": 1,
+        "benign_votes": 1,
+        "finalized_at": 0
+      },
+      "verification_ok": true,
+      "verification_note": "ok=True means the partial records are consistent and tamper-evident; finalized=False means no verdict exists.",
+      "centralized_baseline": {
+        "unfinalized_with_two_split_rows": {
+          "sample_hash": "5e21088dd6f1bb5e0d9801227b5497f56c79f0c8b1107d69e27ee0f12e9d344b",
+          "row_index": 14876,
+          "finalized": false,
+          "verdict": null,
+          "verdict_label": "unfinalized",
+          "malicious_votes": 1,
+          "benign_votes": 1,
+          "finalized_at": 0,
+          "updated_at": 1797626101
+        },
+        "after_operator_override_audit": {
+          "served": {
+            "sample_hash": "5e21088dd6f1bb5e0d9801227b5497f56c79f0c8b1107d69e27ee0f12e9d344b",
+            "row_index": 14876,
+            "finalized": true,
+            "verdict": 1,
+            "verdict_label": "malicious",
+            "malicious_votes": 1,
+            "benign_votes": 1,
+            "finalized_at": 0,
+            "updated_at": 1797626101
+          },
+          "attestation_votes": {
+            "malicious": 1,
+            "benign": 1
+          },
+          "implied_verdict": null,
+          "implied_finalized": false,
+          "inconsistent": true,
+          "note": "The baseline serves whatever is in its mutable summary table. It has no independent anchor to detect this change."
+        }
+      },
+      "passed": true
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "all_passed": true
+  }
+}

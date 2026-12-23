@@ -1,0 +1,132 @@
+{
+  "n_test": 26888,
+  "errors": {
+    "lightgbm": {
+      "fp": 24,
+      "fn": 48,
+      "total": 72
+    },
+    "extratrees": {
+      "fp": 52,
+      "fn": 142,
+      "total": 194
+    },
+    "logreg": {
+      "fp": 138,
+      "fn": 606,
+      "total": 744
+    },
+    "quorum": {
+      "fp": 25,
+      "fn": 105,
+      "total": 130
+    }
+  },
+  "wrong_detector_distribution": {
+    "0": 26051,
+    "1": 707,
+    "2": 87,
+    "3": 43
+  },
+  "quorum_errors_by_wrong_detector_count": {
+    "0": 0,
+    "1": 0,
+    "2": 87,
+    "3": 43
+  },
+  "pairwise_co_errors": {
+    "lightgbm+extratrees": 56,
+    "lightgbm+logreg": 50,
+    "extratrees+logreg": 110
+  },
+  "all_three_detectors_wrong": 43,
+  "any_detector_wrong_samples": 837,
+  "quorum_wrong_while_lightgbm_right": 67,
+  "lightgbm_wrong_while_quorum_right": 9,
+  "alone_wrong_counts": {
+    "lightgbm": 9,
+    "extratrees": 71,
+    "logreg": 627
+  },
+  "top_fn_families": {
+    "lightgbm": [
+      [
+        "chir",
+        7
+      ],
+      [
+        "bladabindi",
+        3
+      ],
+      [
+        "wacatac",
+        2
+      ],
+      [
+        "ditertag",
+        2
+      ],
+      [
+        "dalexis",
+        2
+      ],
+      [
+        "fuery",
+        2
+      ]
+    ],
+    "extratrees": [
+      [
+        "bladabindi",
+        13
+      ],
+      [
+        "wacatac",
+        13
+      ],
+      [
+        "chir",
+        7
+      ],
+      [
+        "fuerboos",
+        5
+      ],
+      [
+        "injector",
+        4
+      ],
+      [
+        "emotet",
+        4
+      ]
+    ],
+    "logreg": [
+      [
+        "upatre",
+        52
+      ],
+      [
+        "gandcrab",
+        43
+      ],
+      [
+        "wacatac",
+        40
+      ],
+      [
+        "padodor",
+        24
+      ],
+      [
+        "bladabindi",
+        21
+      ],
+      [
+        "ganelp",
+        19
+      ]
+    ]
+  },
+  "note": "Any sample with two or more wrong detectors necessarily produces a quorum error, so every quorum error is driven by correlated detector mistakes."
+}

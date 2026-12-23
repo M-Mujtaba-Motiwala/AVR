@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AVR — Quorum-Attested, Evidence-Anchored Verdict Registry for Blockchain-Integrated Malware Detection</title>
+<style>
+@page { size: A4; margin: 19mm 17mm 20mm 17mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Cambria", "Georgia", "Times New Roman", serif;
+  font-size: 10.3pt; line-height: 1.46; color: #1c2430; margin: 0;
+}
+h1, h2, h3, h4, h5 {
+  font-family: "Segoe UI", "Calibri", Arial, sans-serif; color: #102a43;
+  line-height: 1.22; break-after: avoid;
+}
+h2 {
+  font-size: 16pt; margin: 1.55rem 0 0.65rem 0; padding-bottom: 0.28rem;
+  border-bottom: 2px solid #1f5f99;
+}
+h3 { font-size: 12.3pt; margin: 1.2rem 0 0.45rem 0; color: #173f66; }
+h4 { font-size: 10.8pt; margin: 1rem 0 0.35rem 0; color: #23486b; }
+p { margin: 0 0 0.62rem 0; text-align: justify; hyphens: auto; }
+ul, ol { margin: 0.2rem 0 0.7rem 1.25rem; padding-left: 0.6rem; }
+li { margin-bottom: 0.22rem; }
+strong { color: #0f1f33; }
+a { color: #14558f; text-decoration: none; }
+code {
+  font-family: "Cascadia Mono", "Consolas", "DejaVu Sans Mono", monospace;
+  font-size: 0.83em; background: #f1f4f8; color: #0b3a66;
+  padding: 0.07em 0.28em; border-radius: 3px; word-break: break-word;
+}
+pre {
+  background: #f4f6f9; border: 1px solid #dbe2ea; border-left: 3px solid #1f5f99;
+  border-radius: 4px; padding: 0.65rem 0.8rem; font-size: 8.4pt; line-height: 1.38;
+  white-space: pre-wrap; word-break: break-word; break-inside: avoid;
+}
+pre code { background: transparent; padding: 0; color: #17263a; font-size: 1em; }
+hr { border: none; border-top: 1px solid #cfd8e3; margin: 1.2rem 0; }
+blockquote {
+  margin: 0.7rem 0; padding: 0.55rem 0.85rem; border-left: 3px solid #1f5f99;
+  background: #f5f8fb; color: #24364b;
+}
+
+/* Tables */
+table {
+  width: 100%; border-collapse: collapse; margin: 0.55rem 0 0.95rem 0;
+  font-family: "Segoe UI", "Calibri", Arial, sans-serif; font-size: 8.0pt;
+  line-height: 1.32; break-inside: auto;
+}
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th {
+  background: #e8eef5; color: #102a43; font-weight: 700; text-align: left;
+  border-top: 1.5px solid #1f5f99; border-bottom: 1px solid #9fb3c8;
+  padding: 0.32rem 0.38rem; vertical-align: bottom;
+}
+td { border-bottom: 0.5px solid #d5dde6; padding: 0.30rem 0.38rem; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f8fafc; }
+
+/* Figures */
+figure { margin: 0.85rem 0 1.0rem 0; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; height: auto; border: 1px solid #e1e7ee; border-radius: 3px; }
+figcaption {
+  font-family: "Segoe UI", "Calibri", Arial, sans-serif; font-size: 8.4pt;
+  color: #4b5b6e; margin-top: 0.35rem; text-align: center; line-height: 1.35;
+}
+
+/* Cover */
+section.cover { min-height: 250mm; display: flex; flex-direction: column; page-break-after: always; }
+.cover-top { height: 7mm; background: linear-gradient(90deg, #102a43, #1f5f99 55%, #0e7490); border-radius: 2px; margin-bottom: 16mm; }
+.cover h1 {
+  font-size: 25pt; line-height: 1.18; margin: 0 0 8mm 0; color: #102a43; letter-spacing: -0.01em;
+}
+.cover p { text-align: left; font-size: 10.6pt; margin-bottom: 0.4rem; }
+.cover .kicker {
+  font-family: "Segoe UI", Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.14em;
+  font-size: 9pt; color: #1f5f99; font-weight: 700; margin-bottom: 4mm;
+}
+.cover .meta { color: #3b4b5e; margin-bottom: 11mm; }
+.cover h2 {
+  font-size: 12.5pt; border-bottom: 1.5px solid #1f5f99; margin: 2mm 0 4mm 0; padding-bottom: 1.5mm;
+}
+.cover .abstract p { font-size: 10.0pt; line-height: 1.48; margin-bottom: 0.52rem; }
+.cover .keywords { margin-top: 3mm; font-size: 9.4pt; color: #36475a; text-align: left; }
+
+/* Table of contents */
+section.toc { page-break-after: always; }
+section.toc h2 { border-bottom: 2px solid #1f5f99; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; }
+nav.toc ol ol { margin-left: 1.15rem; }
+nav.toc li { margin: 0.02rem 0; line-height: 1.16; font-family: "Segoe UI", Arial, sans-serif; font-size: 8.2pt; }
+nav.toc li > a { color: #173f66; }
+nav.toc > ol > li { margin-top: 0.2rem; font-weight: 700; font-size: 9.0pt; }
+nav.toc ol ol li { font-weight: 400; color: #33475c; }
+section.toc h2 { margin-top: 0; margin-bottom: 0.5rem; }
+
+section.body { }
+section.body > h2:first-child { margin-top: 0; }
+</style>
+</head>
+<body>
+<section class="cover"><div class="cover-top"></div>
+<div class="kicker">Blockchain Technology — Semester Project</div>
+<h1 id="avr-a-quorum-attested-evidence-anchored-verdict-registry-for-blockchain-integrated-malware-detection">AVR: A Quorum-Attested, Evidence-Anchored Verdict Registry for Blockchain-Integrated Malware Detection</h1>
+<p><strong>Course:</strong> Blockchain Technology — Semester Project<br />
+<strong>Team:</strong> [Team Member A] · [Team Member B] · [Team Member C]<br />
+<strong>Date:</strong> 19 December 2026<br />
+<strong>Artifact:</strong> source code, tests, evaluation results, slides and demo video in this repository</p>
+
+<h2 id="abstract">Abstract</h2>
+<p>Machine-learning malware detectors typically publish verdicts through a single trusted registry. That registry can silently alter a label or its supporting evidence, may accept writes from an unauthorised component, and lets one faulty detector assert a verdict without corroboration. We present <strong>AVR</strong>, a quorum-attested, evidence-anchored verdict registry that separates heavy off-chain detection from a minimal on-chain publication layer. Three heterogeneous static-feature detectors—LightGBM, ExtraTrees and logistic regression—classify pre-extracted BODMAS feature vectors off-chain. Each writes a canonical JSON evidence record and submits one attestation containing the verdict, confidence, model identifier and a <code>keccak256</code> commitment to the evidence bytes. A 150-line Solidity contract, <code>ThreatRegistry</code>, fixes its three detector addresses at deployment, has no owner, accepts exactly one attestation per detector per sample and finalises a verdict when two of three detectors agree; later dissent is stored and emitted for audit. A fail-closed verifier recomputes evidence hashes and compares off-chain summaries and indexes with the chain. On a stratified held-out BODMAS test split (26,888 samples), the best single detector (LightGBM) achieves F1 0.9969 and the 2-of-3 quorum 0.9943—the quorum is slightly worse, with correlated errors concentrated on samples where the weaker detectors outvote LightGBM. In a 50-sample local Hardhat benchmark, on-chain attestation costs a mean of 396,423 gas per sample and a median time-to-verdict of 31.2 ms, versus 0 gas and 4.4 ms for an otherwise identical centralized SQLite registry (7.0× lower latency overhead for the baseline; 11.4× higher sequential throughput). Scripted checks T1–T7 confirm that unauthorised and duplicate attestations revert unchanged, edits or deletion of off-chain evidence are detected, a lying detector is outvoted with its dissent preserved, and a 1–1 split stays unfinalised. The contribution is not accuracy: it is contract-enforced, tamper-evident quorum provenance at a measured cost, together with an explicit account of when that stronger trust property is worth paying for.</p>
+<p><strong>Keywords:</strong> malware detection; static PE features; BODMAS; blockchain; smart contracts; quorum; provenance; tamper-evidence; reproducible evaluation</p>
+<hr />
+</section>
+<section class="toc"><h2>Contents</h2><nav class="toc"><ol><li><a href="#abstract">Abstract</a></li><li><a href="#1-introduction">1. Introduction</a><ol><li><a href="#11-research-questions">1.1 Research questions</a></li><li><a href="#12-contributions">1.2 Contributions</a></li><li><a href="#13-scope-and-safety">1.3 Scope and safety</a></li></ol></li><li><a href="#2-background-and-related-work">2. Background and related work</a><ol><li><a href="#21-static-pe-malware-detection-datasets">2.1 Static PE malware detection datasets</a></li><li><a href="#22-blockchain-for-threat-intelligence-and-detector-accountability">2.2 Blockchain for threat intelligence and detector accountability</a></li><li><a href="#23-gap-addressed">2.3 Gap addressed</a></li></ol></li><li><a href="#3-problem-statement-and-threat-model">3. Problem statement and threat model</a><ol><li><a href="#31-setting">3.1 Setting</a></li><li><a href="#32-trust-assumptions">3.2 Trust assumptions</a></li><li><a href="#33-in-scope-adversaries-and-failures">3.3 In-scope adversaries and failures</a></li><li><a href="#34-out-of-scope-adversaries-and-failures">3.4 Out-of-scope adversaries and failures</a></li></ol></li><li><a href="#4-design-alternatives-considered">4. Design alternatives considered</a><ol><li><a href="#41-non-blockchain-baselines">4.1 Non-blockchain baselines</a></li></ol></li><li><a href="#5-system-design">5. System design</a><ol><li><a href="#51-architecture-and-data-flow">5.1 Architecture and data flow</a></li><li><a href="#52-on-chain-versus-off-chain-data">5.2 On-chain versus off-chain data</a></li><li><a href="#53-smart-contract-interface">5.3 Smart contract interface</a></li><li><a href="#54-canonical-evidence-and-verifier">5.4 Canonical evidence and verifier</a></li><li><a href="#55-threat-model-mapping">5.5 Threat-model mapping</a></li></ol></li><li><a href="#6-detection-methodology">6. Detection methodology</a><ol><li><a href="#61-dataset-and-preprocessing">6.1 Dataset and preprocessing</a></li><li><a href="#62-split-and-leakage-control">6.2 Split and leakage control</a></li><li><a href="#63-models">6.3 Models</a></li><li><a href="#64-threshold-rule-and-confidence">6.4 Threshold rule and confidence</a></li><li><a href="#65-quorum-rule-and-metrics">6.5 Quorum rule and metrics</a></li></ol></li><li><a href="#7-evaluation-methodology">7. Evaluation methodology</a><ol><li><a href="#71-mapping-research-questions-to-experiments">7.1 Mapping research questions to experiments</a></li><li><a href="#72-systems-benchmark-protocol">7.2 Systems benchmark protocol</a></li><li><a href="#73-security-experiments-t1t7">7.3 Security experiments T1–T7</a></li><li><a href="#74-environment">7.4 Environment</a></li></ol></li><li><a href="#8-results">8. Results</a><ol><li><a href="#81-detection-performance-rq1">8.1 Detection performance (RQ1)</a></li><li><a href="#82-systems-performance-rq3">8.2 Systems performance (RQ3)</a></li><li><a href="#83-security-and-tamper-evidence-results-rq2">8.3 Security and tamper-evidence results (RQ2)</a></li><li><a href="#84-contract-and-software-tests">8.4 Contract and software tests</a></li></ol></li><li><a href="#9-discussion">9. Discussion</a><ol><li><a href="#91-answers-to-the-research-questions">9.1 Answers to the research questions</a></li><li><a href="#92-when-is-the-blockchain-layer-justified">9.2 When is the blockchain layer justified?</a></li><li><a href="#93-correlated-errors-and-limits-of-voting">9.3 Correlated errors and limits of voting</a></li><li><a href="#94-limitations">9.4 Limitations</a></li><li><a href="#95-threats-to-validity-and-what-would-strengthen-the-study">9.5 Threats to validity and what would strengthen the study</a></li></ol></li><li><a href="#10-conclusion-and-future-work">10. Conclusion and future work</a></li><li><a href="#11-references">11. References</a></li><li><a href="#appendix-a-reproduction-commands">Appendix A. Reproduction commands</a></li><li><a href="#appendix-b-artifact-index">Appendix B. Artifact index</a></li><li><a href="#appendix-c-safety-statement">Appendix C. Safety statement</a></li><li><a href="#appendix-d-ai-tool-use-disclosure">Appendix D. AI-tool-use disclosure</a></li></ol></nav></section>
+<section class="body">
+<h2 id="1-introduction">1. Introduction</h2>
+<p>Machine-learning detectors for portable executable (PE) malware have become accurate on benchmark datasets [1], [2]. In a deployment, a detector's verdict is usually stored in a service-controlled database and consumed by downstream systems. The classifier is only one link in a longer trust chain: a downstream user must also trust that the verdict was produced by an authorised detector, that it has not been silently altered since publication, that a single compromised detector did not assert it alone, and that the evidence shown to justify it is the same evidence the detector originally committed to. A central registry operator can change a served label or rewrite summary rows without leaving a verifiable inconsistency. A single compromised or faulty detector can publish an unsupported verdict. Storing full feature vectors and model artefacts on a public ledger to solve this is infeasible and misdirected: they are large, potentially sensitive and change frequently, whereas the trust-critical payload is compact.</p>
+<p>Blockchains provide a shared, append-only record whose rules are enforced by code rather than by an administrator. Applying that property to malware-detector outputs is the subject of this project. The design question is deliberately narrow: <em>can a small smart-contract registry give independent detectors a shared, tamper-evident way to publish verdicts and evidence commitments with an enforced quorum, and what does that cost?</em> We build, test and evaluate a complete prototype called <strong>AVR</strong> (<em>Attested Verdict Registry</em>), and we report negative or unflattering results where they occur.</p>
+<h3 id="11-research-questions">1.1 Research questions</h3>
+<ul>
+<li><strong>RQ1 (detection).</strong> How well do three heterogeneous static-feature classifiers, and a 2-of-3 majority quorum of them, perform on held-out BODMAS data in terms of accuracy, precision, recall, F1 and false positive rate (FPR)?</li>
+<li><strong>RQ2 (integrity).</strong> Does on-chain anchoring with contract-enforced quorum provide tamper-evidence and reject unauthorised, duplicate or faulty attestations that a centralized registry accepts silently?</li>
+<li><strong>RQ3 (cost).</strong> What are the gas, latency, throughput and storage overheads compared with an otherwise identical centralized SQLite registry?</li>
+</ul>
+<h3 id="12-contributions">1.2 Contributions</h3>
+<ol>
+<li>A minimal, ownerless Solidity contract and a full off-chain design for quorum-attested detector verdicts with per-detector evidence hashes (Section 5).</li>
+<li>A reproducible BODMAS evaluation of three heterogeneous detectors and their 2-of-3 majority quorum, tuned on validation only and evaluated once on a held-out test split, including an honest analysis of correlated errors (Section 8.1).</li>
+<li>A paired systems benchmark of the on-chain registry against a centralized SQLite baseline with the same detectors and evidence, measuring gas, confirmation latency, time-to-verdict, throughput, query latency and storage (Section 8.2).</li>
+<li>Scripted tamper and misuse experiments T1–T7 with an adversarial one-detector-lies scenario and an offline-detector split scenario (Section 8.3).</li>
+<li>A working Streamlit dashboard, 12 contract tests, 40 Python tests, report, slides and a backup demo video. All headline numbers are generated from saved artifacts by scripts in the repository.</li>
+</ol>
+<h3 id="13-scope-and-safety">1.3 Scope and safety</h3>
+<p>The project is defensive detection only. It uses the pre-extracted static feature vectors and metadata of the BODMAS dataset [1]; it never downloads, stores, generates, unpacks or executes malware binaries. Raw data, trained model artifacts and runtime ledger state are excluded from version control and are not redistributed. Out of scope are deep learning and GPU methods, public-chain deployment (Sepolia or mainnet), FastAPI/Docker services, staking, governance or dynamic detector membership, content-addressed evidence storage, adversarial-ML robustness and chain-level consensus attacks. The local Hardhat node is a testbed for contract semantics, gas and latency—not a demonstration of decentralisation.</p>
+<hr />
+<h2 id="2-background-and-related-work">2. Background and related work</h2>
+<h3 id="21-static-pe-malware-detection-datasets">2.1 Static PE malware detection datasets</h3>
+<p>Static PE detection extracts features from a file without executing it: byte histograms, byte-entropy statistics, string statistics, PE header and section properties, and import/export tables. EMBER [2] released a standard 2,381-dimensional vector representation and a large labelled corpus. BODMAS [1] extended this line with 134,435 PE samples collected over time (77,142 benign, 57,293 malicious across 582 families) and provides the same 2,381 static features together with timestamps and family metadata, while gating the binaries behind a separate agreement. EMBER2024 [3] scales the representation and dataset further. For this project BODMAS is attractive because the feature vectors and metadata are openly downloadable and the binary archive is unnecessary: the entire pipeline can be run safely and offline once the feature file is present. The datasets are research benchmarks, not guarantees of operational performance; random-split scores on static features are typically high and do not measure robustness to concept drift or evasion.</p>
+<h3 id="22-blockchain-for-threat-intelligence-and-detector-accountability">2.2 Blockchain for threat intelligence and detector accountability</h3>
+<p>Survey work on blockchain-based cyber threat intelligence (CTI) sharing (e.g., [4]) catalogues designs that use distributed ledgers for tamper-resistant storage, audit trails and trust management among organisations. Proof-of-quality and reputation mechanisms for CTI sharing have also been proposed (e.g., [5]). These systems often address indicator sharing, reputation, access control or incentivisation, and typically assume a broader platform and governance layer. Our scope is deliberately smaller and more testable: a compact registry that anchors the outputs of a fixed set of detectors and enforces a majority rule in EVM bytecode, with a paired measurement of what that costs relative to a centralized database. Rather than proposing a new consensus mechanism, we use the EVM as a transparent rule-enforcement and commitment layer, and we treat the local Hardhat network [6] as a development and measurement environment in the same lineage as Ethereum [7] tooling. The question of <em>when</em> the blockchain property earns its overhead is treated as a first-class result rather than assumed.</p>
+<h3 id="23-gap-addressed">2.3 Gap addressed</h3>
+<p>Existing detector evaluations report classifier metrics; existing blockchain CTI proposals report architectures. What is less common is a small, reproducible, end-to-end artefact that (i) fixes the on-/off-chain boundary around evidence commitments, (ii) enforces quorum membership in an ownerless contract, (iii) checks that the verifier fails closed when off-chain data is tampered with or removed, and (iv) reports the detection, cost and security outcomes together—including the case where the quorum does not beat the best single model. AVR is a defensible instance of that artefact.</p>
+<hr />
+<h2 id="3-problem-statement-and-threat-model">3. Problem statement and threat model</h2>
+<h3 id="31-setting">3.1 Setting</h3>
+<p>Three detector operators each run a classifier on the same static feature vector for a sample. They want to publish a verdict that consumers can rely on without trusting a single administrator. Consumers need (a) an authoritative final verdict, (b) assurance that it was produced under the agreed majority rule by registered detectors, and (c) an auditable link from the verdict to the evidence each detector claimed. Large artefacts (features, probabilities in full precision, evidence JSON files, models) should remain off-chain.</p>
+<h3 id="32-trust-assumptions">3.2 Trust assumptions</h3>
+<ul>
+<li>The three configured detector accounts and the local chain behave as configured. The testbed is a single Hardhat node.</li>
+<li>At least two of three detectors are honest when the threat is a lying detector (T6).</li>
+<li><code>keccak256</code> is collision-resistant.</li>
+<li>BODMAS labels are treated as ground truth despite possible label noise.</li>
+<li>The availability of off-chain evidence storage is assumed, not guaranteed; this is discussed as a limitation.</li>
+</ul>
+<h3 id="33-in-scope-adversaries-and-failures">3.3 In-scope adversaries and failures</h3>
+<table>
+<thead>
+<tr>
+<th>Adversary / failure</th>
+<th>Expected defence / outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unauthorised account calls <code>attest</code></td>
+<td>Transaction reverts (<code>not detector</code>); no state change (T1).</td>
+</tr>
+<tr>
+<td>Registered detector attests twice for the same sample</td>
+<td>Second transaction reverts (<code>already attested</code>); first attestation and verdict unchanged (T2).</td>
+</tr>
+<tr>
+<td>One malicious or faulty registered detector submits a false verdict</td>
+<td>It contributes one vote; the two honest detectors finalise the majority verdict; the dissent stays on-chain for audit (T6).</td>
+</tr>
+<tr>
+<td>Off-chain evidence file is edited after attestation</td>
+<td>On-chain anchor is unchanged; verifier recomputes <code>keccak256(file bytes)</code> and flags <code>evidence_hash_mismatch</code> (T3).</td>
+</tr>
+<tr>
+<td>Off-chain summary verdict is edited</td>
+<td>On-chain verdict is unchanged; verifier flags <code>offchain_summary_mismatch</code> (T4). The centralized baseline serves the altered summary without detection.</td>
+</tr>
+<tr>
+<td>Evidence file is deleted</td>
+<td>Verifier flags <code>missing_evidence</code> and fails closed; the on-chain verdict still exists (T5).</td>
+</tr>
+<tr>
+<td>Detector offline and the remaining two disagree</td>
+<td>No verdict is finalised (1–1); the registry favours safety over liveness (T7).</td>
+</tr>
+<tr>
+<td>Identity spoofing in direct transactions</td>
+<td><code>msg.sender</code> must be one of the registered detector addresses.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-out-of-scope-adversaries-and-failures">3.4 Out-of-scope adversaries and failures</h3>
+<p>Collusion or compromise of two or more detectors; theft of detector keys or host compromise; chain-level attacks (majority hash power, reorgs, eclipse, censorship, denial of service, node compromise); compiler and supply-chain attacks beyond version pinning; Sybil onboarding or governance of detector membership (membership is fixed at deployment); ML evasion and adversarial feature perturbations; concept drift and zero-day malware; privacy of sample hashes on a public ledger (dictionary attacks on file hashes are possible; salted commitments are future work); malware acquisition, storage or dynamic analysis; and durable availability of off-chain evidence. The local Hardhat node in particular does <strong>not</strong> provide real decentralisation, replication or reorg resistance; tests of contract rules and local cost must not be read as tests of those properties.</p>
+<hr />
+<h2 id="4-design-alternatives-considered">4. Design alternatives considered</h2>
+<table>
+<thead>
+<tr>
+<th>Candidate architecture</th>
+<th>Feasibility in four days</th>
+<th>Novelty / defensibility</th>
+<th>Demo-ability</th>
+<th>Main risk</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Quorum-attested verdict registry (AVR)</strong></td>
+<td>High</td>
+<td>Modest but defensible design plus paired evaluation</td>
+<td>Excellent</td>
+<td>Low–medium</td>
+<td><strong>Selected</strong></td>
+</tr>
+<tr>
+<td>B. Staked detector marketplace</td>
+<td>Low</td>
+<td>High</td>
+<td>Medium</td>
+<td>High (oracle and mechanism design)</td>
+<td>Deferred</td>
+</tr>
+<tr>
+<td>C. Federated model-update audit trail</td>
+<td>Low–medium</td>
+<td>High</td>
+<td>Weak for a short detection demo</td>
+<td>High (scope, complexity)</td>
+<td>Deferred</td>
+</tr>
+<tr>
+<td>D. On-chain hash blacklist</td>
+<td>High</td>
+<td>Low</td>
+<td>Easy</td>
+<td>Low, but weak contribution</td>
+<td>Rejected</td>
+</tr>
+</tbody>
+</table>
+<p>For the chain environment we chose Hardhat 3.25 with Solidity 0.8.39 on a local node (chain ID 31337) [6]. It is free, deterministic, offline-friendly for a live demo and provides real EVM semantics, receipts, gas accounting and event logs. A public testnet deployment was rejected because faucet and network flakiness add demonstration risk without changing the contract semantics, and the fee figures would require real network conditions to be meaningful. Hyperledger Fabric was rejected for setup cost and a different language stack; Foundry/Anvil would duplicate the toolchain; Ganache is deprecated. Solidity 0.9.0, released days before the build, was avoided deliberately; the contract needs none of its changes and 0.8.39 is mature.</p>
+<h3 id="41-non-blockchain-baselines">4.1 Non-blockchain baselines</h3>
+<ol>
+<li><strong>Best single detector (no quorum or registry).</strong> Measures detection performance of the strongest individual classifier and quantifies whether the quorum adds accuracy (it does not).</li>
+<li><strong>Centralized SQLite registry.</strong> Uses the same three detectors, the same evidence format and the same 2-of-3 summary rule, but a single trusted service writes all rows to a local SQLite database. This isolates the effect of the ledger from the detection pipeline and provides the cost and tamper comparison.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Centralized registry</th>
+<th>AVR on-chain registry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who can write</td>
+<td>Single admin/service</td>
+<td>Only the three registered detector addresses</td>
+</tr>
+<tr>
+<td>Final verdict rule</td>
+<td>Service code, operator-changeable</td>
+<td>Fixed 2-of-3 enforced by contract</td>
+</tr>
+<tr>
+<td>Silent alteration of recorded verdict</td>
+<td>Possible; client cannot detect it</td>
+<td>On-chain outcome fixed; off-chain edits detected by hash/summary mismatch</td>
+</tr>
+<tr>
+<td>Audit trail</td>
+<td>Mutable rows</td>
+<td>Append-only attestation/finalisation events and stored rows</td>
+</tr>
+<tr>
+<td>Unauthorised write</td>
+<td>Prevented only by service authentication</td>
+<td>Reverts in contract</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Sub-millisecond local writes, no gas</td>
+<td>Gas + local confirmation latency + contract storage</td>
+</tr>
+<tr>
+<td>Trust required</td>
+<td>Operator</td>
+<td>Majority of detectors honest; chain assumptions</td>
+</tr>
+</tbody>
+</table>
+<p>The conclusion we defend is conditional: blockchain is justified when independent detector operators and consumers need a shared, non-repudiable, tamper-evident record with enforced quorum and no single trusted administrator. For one trusted organisation a signed append-only database is cheaper; this project quantifies the overhead of the stronger property.</p>
+<hr />
+<h2 id="5-system-design">5. System design</h2>
+<h3 id="51-architecture-and-data-flow">5.1 Architecture and data flow</h3>
+<p>The prototype consists of six components: (1) a data layer that validates BODMAS features/metadata and creates a deterministic split; (2) an off-chain detector ensemble; (3) an evidence builder that produces canonical JSON records and <code>keccak256</code> commitments; (4) an attestation orchestrator that submits one transaction from each detector account and collects receipts and events; (5) the <code>ThreatRegistry</code> contract; and (6) a consumer/verifier and Streamlit dashboard, plus a centralized baseline and benchmark/tamper harness.</p>
+<p>The live flow for a sample is:</p>
+<ol>
+<li><strong>Analyse.</strong> Load one 2,381-dimensional float32 feature row (no binary). Run all three classifiers, producing <code>P(malicious)</code>, a rounded integer <code>p_malicious_bps</code>, the frozen threshold and its integer basis-point representation, a verdict (<code>p &gt;= threshold</code>), and <code>confidence_bps = round(max(p, 1-p)·10000)</code>.</li>
+<li><strong>Evidence.</strong> For each detector write a canonical JSON file containing schema version, canonical sample ID, row index, detector ID, model ID, probability/threshold/confidence basis points, verdict, a fixed <code>feature_source</code> scope statement and <code>generated_at</code>. Store the exact bytes. <code>evidence_hash = "0x" + keccak256(file_bytes)</code>. Index the commitment and metadata in the off-chain SQLite mirror.</li>
+<li><strong>Attest.</strong> For each detector, call <code>attest(sampleHash, verdict, confidenceBps, modelId, evidenceHash)</code> from its registered account. The Python client estimates gas, sends the transaction, waits for the receipt and decodes <code>AttestationSubmitted</code> and <code>VerdictFinalized</code> events.</li>
+<li><strong>Finalise.</strong> The second attestation that agrees with an existing verdict finalises the verdict and emits <code>VerdictFinalized</code>. The third attestation is stored and emitted for audit but cannot change the final verdict. A 1–1 split with no third vote remains unfinalised.</li>
+<li><strong>Consume and verify.</strong> A consumer reads <code>getVerdict</code>. The verifier recomputes each evidence file's hash, checks canonical form and fields against the on-chain attestations, checks the off-chain summary and attestation index against the chain, and fails closed on any mismatch or missing file.</li>
+<li><strong>Baseline.</strong> The same analysis and evidence are written to the centralized SQLite registry; its summary row is what consumers are served.</li>
+</ol>
+<h3 id="52-on-chain-versus-off-chain-data">5.2 On-chain versus off-chain data</h3>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Location</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sample hash (<code>bytes32</code>), per-detector verdict, confidence basis points, <code>modelId</code>, <code>evidenceHash</code>, attestation timestamp</td>
+<td>On-chain</td>
+<td>Compact fields required for audit and quorum</td>
+</tr>
+<tr>
+<td>Final verdict, vote tallies, finalisation timestamp, detector membership</td>
+<td>On-chain</td>
+<td>Authoritative, queryable outcome and access-control set</td>
+</tr>
+<tr>
+<td>2,381-dimensional feature vectors, full-precision probabilities, models, thresholds, splits, ground-truth labels</td>
+<td>Off-chain only</td>
+<td>Large, potentially sensitive, or not needed to verify the published claim</td>
+</tr>
+<tr>
+<td>Canonical evidence JSON files, SQLite index/mirror, summaries</td>
+<td>Off-chain only</td>
+<td>Evidence availability is assumed; verifier fails closed when missing</td>
+</tr>
+</tbody>
+</table>
+<p>The on-chain state is 416 bytes per fully attested sample: four packed 32-byte slots per attestation (verdict/confidence/existence, <code>modelId</code>, <code>evidenceHash</code>, timestamp) and one packed slot for the sample verdict and tallies. Logs, receipts and calldata are excluded from that figure, a limitation acknowledged in Section 9.</p>
+<h3 id="53-smart-contract-interface">5.3 Smart contract interface</h3>
+<p><code>ThreatRegistry</code> is a single, dependency-free contract under <code>chain/contracts/ThreatRegistry.sol</code>. Its constructor takes an <code>address[]</code> and requires exactly three non-zero, unique detectors; it sets <code>isDetector</code> and <code>detectorCount = 3</code>. There is no owner, no admin, no upgrade path and no external call. <code>QUORUM = 2</code> is a constant.</p>
+<p><code>attest(bytes32 sampleHash, uint8 verdict, uint16 confidenceBps, bytes32 modelId, bytes32 evidenceHash)</code> validates <code>msg.sender</code> membership (<code>not detector</code>), non-zero sample/model/evidence hashes, <code>verdict &lt;= 1</code>, <code>confidenceBps &lt;= 10000</code>, and no prior attestation by that sender for that sample (<code>already attested</code>). It stores the attestation with <code>block.timestamp</code>, emits <code>AttestationSubmitted</code>, increments the corresponding tally, and—if the sample is not yet finalised and the tally reaches two—sets the final verdict and timestamp and emits <code>VerdictFinalized</code>. Stored rows are append-only in practice: there is no function that modifies or deletes an attestation or a finalised verdict. <code>getVerdict</code> returns <code>(finalized, verdict, maliciousVotes, benignVotes, finalizedAt)</code> and <code>getAttestation</code> returns a detector's stored record.</p>
+<p>Two encoding conventions matter for cross-language integrity. <code>modelId</code> is <code>keccak256(utf8(model_id_text))</code> rather than an ASCII-padded value; the verifier checks <code>keccak256(record.model_id) == onChain.modelId</code>. Sample identifiers are decoded from 64-hex canonical strings to <code>bytes32</code>; seven BODMAS rows with a <code>VirusShare_&lt;32 hex&gt;</code> placeholder receive the domain-separated surrogate <code>sha256("bodmas-virusshare-id:" + raw_id)</code>, verified unique alongside the 134,428 SHA-256 IDs.</p>
+<h3 id="54-canonical-evidence-and-verifier">5.4 Canonical evidence and verifier</h3>
+<p>Evidence JSON is encoded with sorted keys, compact separators, ASCII output and UTF-8, with integer-only numeric fields and no trailing newline. This avoids float-formatting ambiguity between Python and JavaScript. Writing an evidence file refuses to overwrite differing bytes, and the service reuses an existing file only when it is canonical and consistent with current detections—otherwise it raises an error instructing a state reset. Without this discipline, re-running a sample with a new <code>generated_at</code> timestamp would create a file whose hash no longer matches the on-chain anchor. A regression test fixes a known record's bytes and digest, and another compares Python's digest with ethers' <code>keccak256(toUtf8Bytes(...))</code> in Node.</p>
+<p>The verifier <code>verify_sample</code> returns <code>ok = true</code> only when no issue is found. It checks: chain reachability and contract bytecode; consistency of the on-chain tallies and finalisation with the stored attestations under the 2-of-3 rule; presence of an evidence file for every on-chain attestation; equality of the file's <code>keccak256</code> with the on-chain <code>evidenceHash</code>; canonical re-encoding; matching <code>sample_sha256</code>, <code>detector_id</code>, <code>verdict</code>, <code>confidence_bps</code> and model-ID hash; absence of unexpected files or evidence for unattested detectors; equality of the off-chain SQLite summary (<code>finalized</code>, <code>verdict</code>, tally counts, <code>finalized_at</code>) with the chain; and equality of the off-chain attestation index with on-chain records. Issue codes include <code>missing_evidence</code>, <code>evidence_hash_mismatch</code>, <code>non_canonical_evidence</code>, <code>evidence_field_mismatch</code>, <code>evidence_unreadable</code>, <code>unexpected_evidence</code>, <code>unattested_evidence</code>, <code>missing_offchain_summary</code>, <code>offchain_summary_mismatch</code>, <code>offchain_index_mismatch</code>, <code>quorum_rule_mismatch</code>, <code>chain_unavailable</code> and <code>chain_read_failed</code>. A critical semantic point: the verifier can prove that a detector's published claim matches its committed evidence; it cannot prove the detector was truthful.</p>
+<h3 id="55-threat-model-mapping">5.5 Threat-model mapping</h3>
+<table>
+<thead>
+<tr>
+<th>Adversary / failure</th>
+<th>Contract or verifier mechanism</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unauthorised write</td>
+<td><code>isDetector[msg.sender]</code> requirement</td>
+<td>T1</td>
+</tr>
+<tr>
+<td>Replay / duplicate</td>
+<td><code>attestation.exists</code> check</td>
+<td>T2</td>
+</tr>
+<tr>
+<td>Rogue detector</td>
+<td>2-of-3 finalisation; dissent retained</td>
+<td>T6</td>
+</tr>
+<tr>
+<td>Evidence editing</td>
+<td>Evidence hash recomputation</td>
+<td>T3</td>
+</tr>
+<tr>
+<td>Summary editing</td>
+<td>On-chain tally/verdict fingerprint against summary</td>
+<td>T4</td>
+</tr>
+<tr>
+<td>Evidence deletion</td>
+<td>Fail-closed missing-file check</td>
+<td>T5</td>
+</tr>
+<tr>
+<td>Detector offline, split vote</td>
+<td>Finalise only at two matching votes</td>
+<td>T7</td>
+</tr>
+<tr>
+<td>Identity spoofing</td>
+<td><code>msg.sender</code> is the registered account</td>
+<td>T1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-detection-methodology">6. Detection methodology</h2>
+<h3 id="61-dataset-and-preprocessing">6.1 Dataset and preprocessing</h3>
+<p>BODMAS provides 134,435 rows with 2,381 finite float32 static features and binary labels: 77,142 benign and 57,293 malicious across 582 families. Metadata columns are <code>sha</code>, <code>timestamp</code> and <code>family</code>. All 134,428 SHA-like IDs are 64-hex strings and unique; the remaining seven rows carry a <code>VirusShare_&lt;32 hex&gt;</code> placeholder and are benign. Validation checks in <code>scripts/make_splits.py</code> confirm shape, class counts, label set, finite features, metadata row alignment, family consistency with labels, and uniqueness of the 134,435 canonical identifiers. Raw files are fingerprint-logged and remain gitignored. No feature scaling or imputation is fitted outside the training split; the only transformation is a training-only <code>StandardScaler</code> for logistic regression on a selected feature subset.</p>
+<h3 id="62-split-and-leakage-control">6.2 Split and leakage control</h3>
+<p>We use a stratified random 70/10/20 split with seed 42: 94,104 training rows (53,999 benign, 40,105 malicious), 13,443 validation rows (7,714 / 5,729) and 26,888 test rows (15,429 / 11,459). The split is random rather than temporal: BODMAS spans time and a temporal split would better reflect concept drift, but the random split was chosen within the four-day scope and is reported as a limitation. Thresholds and model selection use training and validation only and are frozen before the test split is read by <code>scripts/evaluate_ml.py</code>. Demo and benchmark fixtures are selected from the test split by row index after evaluation and are not used for tuning.</p>
+<h3 id="63-models">6.3 Models</h3>
+<p>Three deliberately different model families provide diversity without deep learning or GPU dependencies:</p>
+<ul>
+<li><strong>D1 <code>lightgbm-v1</code>.</strong> <code>LGBMClassifier</code> with 1,000 trees, learning rate 0.05, 63 leaves, feature fraction 0.8, L2 regularisation 1.0, seed 42, early stopping (patience 50) on validation binary log loss; best iteration 468. Training time 150.4 s.</li>
+<li><strong>D2 <code>extratrees-v1</code>.</strong> <code>ExtraTreesClassifier</code> with 150 trees, <code>max_features="sqrt"</code>, <code>max_depth=26</code>, <code>min_samples_leaf=2</code>, seed 42. Training time 84.2 s.</li>
+<li><strong>D3 <code>logreg-v1</code>.</strong> <code>StandardScaler</code> plus <code>LogisticRegression(C=1.0, max_iter=300, solver="lbfgs")</code> on the top 300 features ranked by LightGBM training gain. Training time 4.0 s. The subset was chosen to keep the linear baseline fast and to regularise a 2,381-dimensional linear model on 94k rows.</li>
+</ul>
+<p>Each classifier outputs a probability; the hard verdict is <code>p &gt;= threshold</code>.</p>
+<h3 id="64-threshold-rule-and-confidence">6.4 Threshold rule and confidence</h3>
+<p>Thresholds are tuned on validation predictions only. Candidate thresholds combine a 1,001-point uniform grid, 501 empirical probability quantiles and a value above the maximum predicted probability (always-predict-benign). The rule is: <strong>maximise validation F1 subject to FPR ≤ 1%; if no threshold meets the constraint, fall back to the unconstrained max-F1 threshold and record the failure.</strong> Ties break by F1, then precision, then recall. All three detectors met the constraint: thresholds were frozen at <strong>0.430 (LightGBM)</strong>, <strong>0.506 (ExtraTrees)</strong> and <strong>0.825 (Logistic Regression)</strong> with validation FPRs 0.039%, 0.233% and 0.972% and validation F1 0.9978, 0.9919 and 0.9663 respectively. Because an always-predict-benign threshold has FPR 0, the fallback branch is effectively unreachable for a non-negative FPR cap; it remains implemented and unit-tested with an impossible negative cap.</p>
+<p><code>confidence_bps</code> is <code>round(max(p, 1-p)·10000)</code>, the probability mass assigned to the predicted class. It is derived from raw model scores and is <strong>not claimed to be calibrated</strong>; no Platt or isotonic scaling was fitted.</p>
+<h3 id="65-quorum-rule-and-metrics">6.5 Quorum rule and metrics</h3>
+<p>The quorum verdict is malicious if at least two of the three hard verdicts are malicious, otherwise benign. This is the same rule the contract enforces. For ROC-AUC and PR-AUC only, the quorum score is the mean of the three probabilities. Standard metrics are computed with scikit-learn: accuracy, precision, recall/TPR, specificity, F1, FPR = FP/(FP+TN), ROC-AUC and PR-AUC, plus full confusion counts.</p>
+<hr />
+<h2 id="7-evaluation-methodology">7. Evaluation methodology</h2>
+<h3 id="71-mapping-research-questions-to-experiments">7.1 Mapping research questions to experiments</h3>
+<table>
+<thead>
+<tr>
+<th>RQ</th>
+<th>Experiment</th>
+<th>Primary evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RQ1</td>
+<td>Held-out test evaluation of three detectors and 2-of-3 quorum</td>
+<td><code>ml_metrics.json/csv</code>, <code>evaluation_summary.json</code>, <code>error_analysis.json</code>, Figures 1–2 and 6</td>
+</tr>
+<tr>
+<td>RQ2</td>
+<td>Scripted security/tamper checks T1–T7 against a fresh deployment, compared with centralized behavior</td>
+<td><code>security_checks.json/md</code>, Table 5</td>
+</tr>
+<tr>
+<td>RQ3</td>
+<td>N = 50 paired systems benchmark on-chain vs centralized</td>
+<td><code>benchmark.json/md</code>, per-attestation/sample CSVs, Figures 3–5</td>
+</tr>
+</tbody>
+</table>
+<h3 id="72-systems-benchmark-protocol">7.2 Systems benchmark protocol</h3>
+<p>Fixtures are 50 held-out samples (25 benign, 25 malicious) disjoint from the demo and security fixtures, in a fixed order. Each run resets both registries, deletes tamper backups, deploys a fresh contract on the local Hardhat node (chain ID 31337, automine) and loads the models once. Detection inference and creation of canonical evidence files for all 50 samples are performed before either timed pass and are excluded from ledger numbers (≈9 s for the three models together, measured separately). The on-chain pass submits three attestations per sample sequentially and, after each receipt, mirrors the row and summary into the off-chain SQLite index. The centralized pass writes three attestation rows and finalises the summary per sample in the same order. On-chain confirmation latency is measured from transaction send to receipt, excluding gas estimation; an estimate-inclusive figure is also saved. Time-to-verdict is measured from the first attestation's send to the receipt of the transaction emitting <code>VerdictFinalized</code>; for the baseline it spans the first row write through finalisation. Throughput is N divided by the wall-clock duration of the full sequential pass. Verdict query latency is the median and p95 over 1,250 <code>getVerdict</code> <code>eth_call</code>s versus 1,250 SQLite summary <code>SELECT</code>s. Storage counts packed EVM slots (416 B/sample), incremental SQLite bytes (main + WAL after a <code>PRAGMA wal_checkpoint(TRUNCATE)</code>, minus the empty-schema size) and the shared mean evidence size. A conversion to fiat at 20 gwei and $3,000 per ETH is shown for intuition only and labelled illustrative; no public-network claim is made.</p>
+<p>A fairness note: on this machine SQLite's default rollback journal with full fsync cost ≈90 ms per commit because of a slow external disk. The centralized baseline therefore uses one persistent connection, WAL journaling and <code>synchronous=NORMAL</code>, which reduced commits to ≈0.7 ms. This is documented in the code and results; it prevents the comparison from exaggerating the on-chain latency penalty through an unrealistic database configuration.</p>
+<h3 id="73-security-experiments-t1t7">7.3 Security experiments T1–T7</h3>
+<p><code>scripts/tamper_demo.py</code> resets both registries, deploys a fresh contract, attests the hero sample (row 95145) on-chain and in the baseline, verifies the initial state, then runs each check with before/after snapshots of on-chain verdict and attestations. Each tamper is backed up and restored so tests are independent. T6 uses a benign security fixture (row 128576) and T7 a malicious one (row 14876, family <code>dynamer</code>). All checks are scripted and produce machine-readable JSON plus a Markdown table. The script asserts the observed revert reason substring, unchanged chain snapshots, specific verifier issue codes and successful restoration.</p>
+<h3 id="74-environment">7.4 Environment</h3>
+<p>Windows 10 (10.0.19045), Python 3.13.2 in a virtual environment, Node 22.14.0, Hardhat 3.25.0, Solidity 0.8.39, web3.py 8.0.0, scikit-learn/LightGBM CPU-only. The machine is a development laptop; wall-clock numbers are environment-dependent, while gas and storage for a fixed contract and fixture order are deterministic. Benchmarks were run on 18–19 December 2026 (UTC artifact timestamps 2026-12-18T20:39Z). Contract addresses embedded in result files belong to the run that produced them; each script deploys a fresh contract.</p>
+<hr />
+<h2 id="8-results">8. Results</h2>
+<h3 id="81-detection-performance-rq1">8.1 Detection performance (RQ1)</h3>
+<p>Table 1 reports held-out test metrics on 26,888 samples. Figure 1 visualises the score comparison (y-axis truncated) and FPR against the 1% validation cap; Figure 2 shows confusion matrices.</p>
+<p><strong>Table 1. Held-out test metrics (n = 26,888; 15,429 benign / 11,459 malicious).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Detector</th>
+<th style="text-align: right;">Threshold</th>
+<th style="text-align: right;">Accuracy</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">Specificity</th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">FPR</th>
+<th style="text-align: right;">ROC-AUC</th>
+<th style="text-align: right;">PR-AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LightGBM</td>
+<td style="text-align: right;">0.430</td>
+<td style="text-align: right;">0.9973</td>
+<td style="text-align: right;">0.9979</td>
+<td style="text-align: right;">0.9958</td>
+<td style="text-align: right;">0.9984</td>
+<td style="text-align: right;"><strong>0.9969</strong></td>
+<td style="text-align: right;">0.156%</td>
+<td style="text-align: right;">0.99987</td>
+<td style="text-align: right;">0.99985</td>
+</tr>
+<tr>
+<td>ExtraTrees</td>
+<td style="text-align: right;">0.506</td>
+<td style="text-align: right;">0.9928</td>
+<td style="text-align: right;">0.9954</td>
+<td style="text-align: right;">0.9876</td>
+<td style="text-align: right;">0.9966</td>
+<td style="text-align: right;">0.9915</td>
+<td style="text-align: right;">0.337%</td>
+<td style="text-align: right;">0.99957</td>
+<td style="text-align: right;">0.99951</td>
+</tr>
+<tr>
+<td>Logistic Regression</td>
+<td style="text-align: right;">0.825</td>
+<td style="text-align: right;">0.9723</td>
+<td style="text-align: right;">0.9874</td>
+<td style="text-align: right;">0.9471</td>
+<td style="text-align: right;">0.9911</td>
+<td style="text-align: right;">0.9669</td>
+<td style="text-align: right;">0.894%</td>
+<td style="text-align: right;">0.99644</td>
+<td style="text-align: right;">0.99398</td>
+</tr>
+<tr>
+<td>2-of-3 quorum</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">0.9952</td>
+<td style="text-align: right;">0.9978</td>
+<td style="text-align: right;">0.9908</td>
+<td style="text-align: right;">0.9984</td>
+<td style="text-align: right;"><strong>0.9943</strong></td>
+<td style="text-align: right;">0.162%</td>
+<td style="text-align: right;">0.99969</td>
+<td style="text-align: right;">0.99966</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table 2. Confusion counts on test.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Detector</th>
+<th style="text-align: right;">TN</th>
+<th style="text-align: right;">FP</th>
+<th style="text-align: right;">FN</th>
+<th style="text-align: right;">TP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LightGBM</td>
+<td style="text-align: right;">15,405</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">11,411</td>
+</tr>
+<tr>
+<td>ExtraTrees</td>
+<td style="text-align: right;">15,377</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">142</td>
+<td style="text-align: right;">11,317</td>
+</tr>
+<tr>
+<td>Logistic Regression</td>
+<td style="text-align: right;">15,291</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">606</td>
+<td style="text-align: right;">10,853</td>
+</tr>
+<tr>
+<td>2-of-3 quorum</td>
+<td style="text-align: right;">15,404</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">11,354</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="../../experiments/figures/fig_ml_metrics.png" alt="Figure 1. Held-out test metrics per detector and quorum, with false positive rate on the right panel." /><figcaption>Figure 1. Held-out test metrics per detector and quorum, with false positive rate on the right panel.</figcaption></figure>
+<figure><img src="../../experiments/figures/fig_confusion_matrices.png" alt="Figure 2. Confusion matrices on the held-out test split." /><figcaption>Figure 2. Confusion matrices on the held-out test split.</figcaption></figure>
+<p><strong>The quorum does not beat the best single detector.</strong> LightGBM was the best single model by validation F1 and remains the best on test (F1 0.9969 vs 0.9943; accuracy 0.9973 vs 0.9952; recall 0.9958 vs 0.9908). The quorum produces 130 errors (25 false positives and 105 false negatives) compared with LightGBM's 72 (24 and 48). It does outperform ExtraTrees and Logistic Regression, and its FPR (0.162%) is far below the 1% cap and close to LightGBM's 0.156%. The practical reading is that a 2-of-3 majority is a consensus rule, not an accuracy upgrade: when two weaker detectors agree on an error, the stronger detector is outvoted.</p>
+<p><strong>Error overlap.</strong> Figure 6 and <code>error_analysis.json</code> quantify the correlation. Of 26,888 samples, 26,051 (96.9%) had all three detectors correct, 707 had exactly one wrong, 87 had exactly two wrong and 43 had all three wrong. Every sample with two or more wrong detectors necessarily yields a wrong quorum, accounting for all 130 quorum errors (87 + 43). Pairwise co-error counts are 56 (LightGBM+ExtraTrees), 50 (LightGBM+LogReg) and 110 (ExtraTrees+LogReg). LightGBM alone was wrong on 9 samples and the quorum rescued 9 samples where LightGBM erred; however, LightGBM was correct while the quorum was wrong on 67 samples. Logistic Regression alone was wrong on 627 samples; its false negatives concentrate in families such as <code>upatre</code> (52), <code>gandcrab</code> (43), <code>wacatac</code> (40), <code>padodor</code> (24) and <code>bladabindi</code> (21), whereas LightGBM's errors are spread thinly (<code>chir</code> 7, <code>bladabindi</code> 3, <code>wacatac</code> 2, and many families with 1–2). The unstable behaviour is driven by the two weaker models agreeing in the wrong direction. The prototype deliberately keeps a real failure case as a demo fixture: row 130355, a malicious <code>wacatac</code> sample that all three detectors label benign. We chose not to hide it.</p>
+<h3 id="82-systems-performance-rq3">8.2 Systems performance (RQ3)</h3>
+<p>Table 3 summarises the N = 50 paired benchmark; Figures 3–5 show latency/throughput, gas by attestation position and storage per sample.</p>
+<p><strong>Table 3. Systems benchmark on local Hardhat, N = 50 (25 benign / 25 malicious), automine.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">AVR on-chain</th>
+<th style="text-align: right;">Centralized SQLite</th>
+<th>Ratio / note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gas per sample, mean</td>
+<td style="text-align: right;">396,423</td>
+<td style="text-align: right;">0</td>
+<td>deterministic</td>
+</tr>
+<tr>
+<td>Attestation gas, mean</td>
+<td style="text-align: right;">132,141</td>
+<td style="text-align: right;">0</td>
+<td>3 attestations/sample</td>
+</tr>
+<tr>
+<td>— first attestation, mean</td>
+<td style="text-align: right;">142,664</td>
+<td style="text-align: right;">–</td>
+<td>initialises tally slots</td>
+</tr>
+<tr>
+<td>— second/finalising, mean</td>
+<td style="text-align: right;">128,452</td>
+<td style="text-align: right;">–</td>
+<td>includes cold verdict store</td>
+</tr>
+<tr>
+<td>— third/post-finalisation, mean</td>
+<td style="text-align: right;">125,307</td>
+<td style="text-align: right;">–</td>
+<td>updates existing tallies only</td>
+</tr>
+<tr>
+<td>Confirmation/write latency, median</td>
+<td style="text-align: right;">11.17 ms</td>
+<td style="text-align: right;">0.74 ms</td>
+<td>on-chain send→receipt vs row commit</td>
+</tr>
+<tr>
+<td>Confirmation/write latency, p95</td>
+<td style="text-align: right;">14.31 ms</td>
+<td style="text-align: right;">0.95 ms</td>
+<td></td>
+</tr>
+<tr>
+<td>Time-to-verdict, median</td>
+<td style="text-align: right;">31.21 ms</td>
+<td style="text-align: right;">4.43 ms</td>
+<td>on-chain ≈ 7.04×</td>
+</tr>
+<tr>
+<td>Time-to-verdict, p95</td>
+<td style="text-align: right;">39.69 ms</td>
+<td style="text-align: right;">4.84 ms</td>
+<td></td>
+</tr>
+<tr>
+<td>Sequential throughput</td>
+<td style="text-align: right;">11.07 samples/s</td>
+<td style="text-align: right;">125.70 samples/s</td>
+<td>baseline ≈ 11.35× faster</td>
+</tr>
+<tr>
+<td>Verdict query latency, median</td>
+<td style="text-align: right;">5.859 ms</td>
+<td style="text-align: right;">0.679 ms</td>
+<td><code>eth_call</code> vs SQLite <code>SELECT</code>; ≈ 8.64×</td>
+</tr>
+<tr>
+<td>Verdict query latency, p95</td>
+<td style="text-align: right;">6.760 ms</td>
+<td style="text-align: right;">0.759 ms</td>
+<td></td>
+</tr>
+<tr>
+<td>Registry storage per sample</td>
+<td style="text-align: right;">416 B EVM slots</td>
+<td style="text-align: right;">1,146.9 B SQLite incremental</td>
+<td>excludes logs/receipts/calldata</td>
+</tr>
+<tr>
+<td>Off-chain evidence per sample, mean</td>
+<td style="text-align: right;">1,060.4 B</td>
+<td style="text-align: right;">1,060.4 B</td>
+<td>shared design</td>
+</tr>
+<tr>
+<td>Illustrative cost @ 20 gwei, $3,000/ETH</td>
+<td style="text-align: right;">$23.79 / sample</td>
+<td style="text-align: right;">$0</td>
+<td>illustrative only, not a public-network measurement</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="../../experiments/figures/fig_system_latency_throughput.png" alt="Figure 3. Ledger latency (log scale) and sequential throughput, on-chain vs centralized." /><figcaption>Figure 3. Ledger latency (log scale) and sequential throughput, on-chain vs centralized.</figcaption></figure>
+<figure><img src="../../experiments/figures/fig_gas_by_position.png" alt="Figure 4. Gas by attestation position." /><figcaption>Figure 4. Gas by attestation position.</figcaption></figure>
+<figure><img src="../../experiments/figures/fig_storage.png" alt="Figure 5. Per-sample storage: EVM slots, SQLite incremental bytes and shared evidence." /><figcaption>Figure 5. Per-sample storage: EVM slots, SQLite incremental bytes and shared evidence.</figcaption></figure>
+<p>The on-chain pass processed 50 samples in 4.52 s (11.07 samples/s) including mirror updates; the centralized pass took 0.40 s (125.7 samples/s). Gas is highest for the first attestation (142,664), because it initialises zero-to-non-zero slots for the attestation and the sample tallies; the finalising attestation is slightly cheaper (128,452) and the post-finalisation attestation cheapest (125,307), consistent with EVM cold/warm and zero-to-non-zero storage pricing. The mean gas per sample is 396,423, about 18.9× the 21,000-gas intrinsic cost of a plain ETH transfer (396,423/21,000 ≈ 18.9×). The on-chain registry stores fewer total bytes per sample (416 B on-chain + 1,060 B evidence ≈ 1,476 B) than the centralized design (1,147 B SQLite + 1,060 B evidence ≈ 2,207 B), but its bytes are replicated ledger state that costs gas and whose writes are roughly an order of magnitude slower in this local setting. Query latency is 8.6× higher for <code>eth_call</code> through web3.py than for an in-process SQLite read. The two designs incur the same off-chain evidence cost.</p>
+<p><strong>Sanity check.</strong> After the benchmark, <code>verify_sample</code> passed on all 50 on-chain samples, confirming that the measured attestations, evidence files and mirror rows are consistent.</p>
+<h3 id="83-security-and-tamper-evidence-results-rq2">8.3 Security and tamper-evidence results (RQ2)</h3>
+<p>Table 4 lists the seven scripted checks; all seven passed (<code>security_checks.json</code>). The run used a fresh contract, an initial verified hero state (row 95145, malicious <code>autoit</code>, 3/3 malicious votes), and before/after on-chain snapshots for each check.</p>
+<p><strong>Table 4. Security and tamper-evidence checks T1–T7 (7/7 passed).</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scenario</th>
+<th>Observed result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>Unregistered account calls <code>attest</code></td>
+<td>Reverted <code>not detector</code>; snapshot unchanged.</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Registered detector attests twice</td>
+<td>Reverted <code>already attested</code>; snapshot unchanged.</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>Edit stored evidence JSON after attestation</td>
+<td>Verifier failed with <code>evidence_hash_mismatch</code>; on-chain snapshot unchanged; restore → <code>ok=True</code>.</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>Edit off-chain summary verdict</td>
+<td>AVR verifier failed with <code>offchain_summary_mismatch</code>; chain unchanged; restore → ok. The centralized baseline served the altered verdict 1 → 0 with no internal error (its rows still implied malicious); external audit flagged it inconsistent.</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>Delete an evidence file</td>
+<td>Verifier failed closed with <code>missing_evidence</code>; on-chain verdict still malicious; restore → ok.</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>One detector lies, other two honest</td>
+<td>Sequence: rogue vote malicious → 1/0 unfinalised; honest vote benign → 1–1 unfinalised; second honest vote benign → finalised benign 2–1; all three attestations stored; verifier ok.</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>Third detector offline, remaining two split 1–1</td>
+<td>Finalised = false; votes 1–1; third attested = false; verifier ok on consistent partial records. A centralized operator could still write and serve verdict 1 directly.</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="../../experiments/figures/fig_error_analysis.png" alt="Figure 6. Error overlap: quorum errors require at least two wrong detectors." /><figcaption>Figure 6. Error overlap: quorum errors require at least two wrong detectors.</figcaption></figure>
+<p>The contrast in T4 is the clearest illustration of the design difference. In the on-chain registry, the final verdict lives in contract storage that no test operation can rewrite; tampering with the off-chain summary creates a checkable contradiction. In the centralized baseline, the operator's <code>admin_alter_verdict</code> changes the served summary and any normal client receives the altered value; only an external party that compares the summary with its own attestation rows can notice. T6 shows both the strength and the limit of the quorum: two honest detectors override one liar and the false claim remains visible on-chain, but this relies on at least two detectors being honest. The verifier for the T6 sample returns <code>ok=True</code> because every on-chain claim matches its evidence commitment; integrity of publication is not a proof of truthfulness. T5 shows the fail-closed availability trade-off, and T7 shows the liveness trade-off of requiring two matching votes: with one detector offline, a genuine disagreement yields no verdict, while the centralized baseline would happily serve whatever the operator wrote.</p>
+<h3 id="84-contract-and-software-tests">8.4 Contract and software tests</h3>
+<p>All 12 Hardhat contract tests pass, covering constructor membership validation, absence of admin, invalid inputs, non-detector and duplicate reverts, event fields, 1–1 unfinalised state, finalisation at the second matching vote, immutability of the final verdict after subsequent dissent, and views. All 40 Python tests pass (including live integration tests against the local node): canonical JSON and known keccak regression vector, Python/Node keccak parity, evidence validation and overwrite protection, threshold selection edge cases and frozen-threshold invariants, quorum patterns, fixture predictions (including the deliberate error fixture), SQLite mirror semantics, centralized override, end-to-end attestation and verification, tamper/restore for evidence/summary/deletion, access-control probes, the rogue-detector scenario, and the external audit of a tampered centralized verdict.</p>
+<hr />
+<h2 id="9-discussion">9. Discussion</h2>
+<h3 id="91-answers-to-the-research-questions">9.1 Answers to the research questions</h3>
+<p><strong>RQ1.</strong> All three detectors perform well on the held-out random BODMAS split (F1 0.9669–0.9969, FPR ≤ 0.894%), with LightGBM the strongest. The 2-of-3 quorum reaches F1 0.9943, below LightGBM. Quorum errors occur only when at least two detectors are wrong; they are correlated errors (43 samples wrong for all three; 87 with exactly two wrong). The quorum does not improve accuracy and can dilute a stronger detector when the two weaker ones agree on an error.</p>
+<p><strong>RQ2.</strong> Yes, within the stated trust model. The contract rejected unauthorised and duplicate writes without changing state, and the verifier detected edited, deleted and summary-tampered off-chain artefacts while the on-chain verdict stayed intact. A rogue detector was outvoted 2-of-1 with its dissent preserved, and a 1–1 split with an offline third detector stayed unfinalised. The centralized baseline accepted a silent verdict override and served it without internal error. The important qualifications are that the guarantee is integrity of published claims and quorum enforcement—not detector honesty—and that off-chain deletion is an availability attack which makes verification fail closed.</p>
+<p><strong>RQ3.</strong> On the local Hardhat testbed, on-chain consensus costs 396,423 gas per sample (about 19× a base-value ETH transfer of 21,000 gas), 31.2 ms median time-to-verdict versus 4.4 ms (≈7×), 11.1 versus 125.7 samples per second sequentially, and 5.9 versus 0.7 ms median verdict query latency. It uses 416 B of packed EVM storage per sample, less raw state than the 1,147 B SQLite row, but replicated ledger storage is far more expensive per byte. Both share ≈1,060 B of off-chain evidence per sample. At an illustrative 20 gwei and $3,000/ETH, gas alone would be about $24 per sample; this is a conversion for intuition, not a fee prediction.</p>
+<h3 id="92-when-is-the-blockchain-layer-justified">9.2 When is the blockchain layer justified?</h3>
+<p>The benchmark shows a real, measurable overhead: roughly an order of magnitude in latency and throughput locally, plus non-zero gas and ledger state. That overhead buys a specific property: a shared rulebook and append-only record that no single participant can rewrite, enforced by code that all parties can inspect. It is justified when several independent detector operators and consumers need to agree on who may publish, how many agreeing detectors finalise a verdict, and what each detector committed to—and no single administrator is trusted. When one organisation owns both detectors and registry, a signed append-only database with transparency logging may deliver comparable tamper-evidence at much lower cost. The prototype quantifies the price of the stronger property rather than claiming that every registry needs a blockchain.</p>
+<h3 id="93-correlated-errors-and-limits-of-voting">9.3 Correlated errors and limits of voting</h3>
+<p>A majority vote only improves over its members when errors are sufficiently independent. Our three models share the same 2,381 features and the same training rows, and the logistic regression model even selects features using LightGBM's training gain. The result is correlated failure: 43 samples were wrong for all three models, and the quorum produced more errors than LightGBM. This is not a defect of the blockchain layer, but it is a central caveat for any quorum-based accountability design: on-chain consensus over off-chain oracles can certify a collectively wrong answer. The genuinely diverse, independently operated detectors required for a stronger claim also need governance and identity beyond three local Hardhat accounts, which this project does not attempt.</p>
+<h3 id="94-limitations">9.4 Limitations</h3>
+<p><strong>Measurement and deployment.</strong> Hardhat automine is a single node with instant mining. Gas and storage reflect this contract's layout; different packing, batching or an L2 would change them. EVM storage bytes exclude logs, receipts and calldata, so total ledger growth is larger than 416 B/sample. Latency includes web3.py RPC and gas estimation on a local loopback interface, and throughput is sequential with a single client; both are implementation-specific. The SQLite baseline is tuned (persistent connection, WAL, <code>synchronous=NORMAL</code>) to avoid an unrealistically slow default journal on the test disk. ML inference (≈9 s for 50 samples across three detectors and evidence writing) dominates end-to-end wall-clock time in both designs and is excluded from ledger metrics. Wall-clock measurements vary by machine.</p>
+<p><strong>Data and generalisation.</strong> The evaluation uses one dataset, one random split, three model families and one feature representation. The random split shares time periods between train and test and is optimistic for future malware; BODMAS static features make the task relatively easy (test F1 above 0.99 for the tree models). Labels are accepted as given. No adversarial evasion, drift, calibration or cross-dataset evaluation was performed. Confidence basis points are uncalibrated.</p>
+<p><strong>Security scope.</strong> The local node is not decentralised, does not test consensus, reorgs or chain-level attacks, and fixed local accounts do not test key management. Membership is fixed at deployment with no governance, staking or Sybil resistance; two colluding or compromised detectors defeat the quorum. Off-chain evidence availability is assumed: deleting evidence makes verification fail closed but does not recover the evidence. Hashes on a public ledger would be vulnerable to dictionary matching; this testbed is local. The verifier proves consistency and commitment, not that features came from an untampered binary or that a verdict is correct. T1–T7 are scripted checks on one deployment, not a substitute for a security audit.</p>
+<p><strong>Implementation.</strong> The project is intentionally a local Python/Streamlit prototype; it has no service API, containerisation, multi-user authentication or remote evidence store. Those were cut to protect the four-day scope.</p>
+<h3 id="95-threats-to-validity-and-what-would-strengthen-the-study">9.5 Threats to validity and what would strengthen the study</h3>
+<p>Construct validity would improve with an independent, calibrated notion of storage including logs and calldata, gas measured on a real testnet alongside local numbers, and a latency model separating RPC overhead from block time. Internal validity would improve with confidence intervals over multiple seeds, both random and temporal splits, and a benchmark with pre-estimated gas and batched submissions while still reporting the naive path. External validity would improve with additional datasets (EMBER [2], EMBER2024 [3]), more diverse detectors (including independently trained or differently featured models) and an evaluation of correlated errors against detector diversity. Security conclusions would be strengthened by negative tests on malformed calldata, fuzzing the contract and measuring verifier completeness against a richer adversary model including off-chain storage tampering before attestation. None of these changes the headline of this prototype: the on-chain layer supplies tamper-evident quorum provenance at a measured overhead and does not improve detection accuracy.</p>
+<hr />
+<h2 id="10-conclusion-and-future-work">10. Conclusion and future work</h2>
+<p>We built and evaluated AVR, a quorum-attested, evidence-anchored verdict registry for static-malware detector outputs. Three heterogeneous CPU-only detectors classify BODMAS feature vectors off-chain and commit evidence hashes through an ownerless Solidity contract that enforces a 2-of-3 quorum. The contract, verifier and dashboard are exercised by 12 contract tests, 40 Python tests and seven scripted tamper/misuse scenarios, all passing. On held-out test data the best single detector, LightGBM, reaches F1 0.9969 while the quorum reaches 0.9943, and we report that the quorum does not improve detection. On a local Hardhat benchmark the on-chain registry costs a mean 396,423 gas per sample, 31.2 ms median time-to-verdict and 11.1 samples/s sequential throughput versus 0 gas, 4.4 ms and 125.7 samples/s for an equivalent centralized SQLite registry; both keep ≈1,060 B of evidence per sample off-chain. Tamper and misuse checks show that off-chain edits and deletions are detected fail-closed, unauthorised and duplicate attestations revert, a lying detector is outvoted with dissent preserved, and a 1–1 split stays unfinalised.</p>
+<p>Future work follows directly from the limitations: replace local single-node deployment with a multi-node testnet or permissioned network and test chain-level failure modes; move evidence to content-addressed storage (e.g., IPFS) with availability incentives; use salted commitments and a privacy analysis for public ledgers; evaluate temporal splits, drift and calibration, ideally on EMBER datasets; study detector diversity and correlated errors with independently operated models; add governance and key management for dynamic membership without making the contract owner-controlled; and explore batching or L2 deployment to reduce gas and latency while preserving verifiability.</p>
+<hr />
+<h2 id="11-references">11. References</h2>
+<p>[1] L. Yang, A. Ciptadi, I. Laziuk, A. Ahmad, and A. Wang, "BODMAS: An Open Dataset for Learning based Temporal Analysis of PE Malware," <em>IEEE Security and Privacy Workshops (SPW)</em>, 2021. DOI: 10.1109/SPW53761.2021.00020. Dataset page: https://whyisyoung.github.io/BODMAS/; repository: https://github.com/whyisyoung/BODMAS.</p>
+<p>[2] H. S. Anderson and P. Roth, "EMBER: An Open Dataset for Training Static PE Malware Machine Learning Models," <em>arXiv:1804.04637</em>, 2018. Repository: https://github.com/elastic/ember.</p>
+<p>[3] R. Joy et al., "EMBER2024: A Benchmark Dataset for Enhanced Analysis of Evolving Malware," <em>arXiv:2506.05074</em>, KDD 2025. Repository: https://github.com/FutureComputing4AI/EMBER2024.</p>
+<p>[4] "Cyber Threat Intelligence on Blockchain: A Systematic Literature Review," <em>Computers</em>, vol. 13, no. 3, art. 60, 2024. https://www.mdpi.com/2073-431X/13/3/60.</p>
+<p>[5] D. Chatziamanetoglou and K. Rantos, "A Proof-of-Quality Consensus Algorithm for Blockchain-Based Cyber Threat Intelligence Sharing," <em>Security and Communication Networks</em>, 2023. https://onlinelibrary.wiley.com/doi/10.1155/2023/3303122.</p>
+<p>[6] Hardhat documentation, Hardhat 3.25.0, https://hardhat.org/docs/getting-started.</p>
+<p>[7] G. Wood, "Ethereum: A Secure Decentralised Generalised Transaction Ledger," Ethereum Yellow Paper; S. Nakamoto, "Bitcoin: A Peer-to-Peer Electronic Cash System," 2008.</p>
+<p>[8] Solidity releases (0.8.39, 0.9.0), https://www.soliditylang.org/blog/; web3.py 8.0.0, https://pypi.org/project/web3/8.0.0/; scikit-learn, LightGBM, Streamlit and pandas documentation as used by the pinned environment.</p>
+<hr />
+<h2 id="appendix-a-reproduction-commands">Appendix A. Reproduction commands</h2>
+<pre><code class="language-powershell"># Terminal 1: local chain
+cd &quot;E:\OpenCode Projects\Blockchain\chain&quot;; npx hardhat node
+
+# Terminal 2: data and ML (requires BODMAS bodmas.npz + bodmas_metadata.csv in data\raw\)
+cd &quot;E:\OpenCode Projects\Blockchain&quot;
+.\.venv\Scripts\python.exe scripts\make_splits.py
+.\.venv\Scripts\python.exe scripts\train_models.py
+.\.venv\Scripts\python.exe scripts\evaluate_ml.py
+.\.venv\Scripts\python.exe scripts\make_fixtures.py
+
+# Evaluation artifacts
+.\.venv\Scripts\python.exe scripts\benchmark_systems.py
+.\.venv\Scripts\python.exe scripts\tamper_demo.py
+.\.venv\Scripts\python.exe scripts\make_figures.py
+
+# Tests
+.\.venv\Scripts\python.exe -m pytest tests -q
+cd chain; npx hardhat test; cd ..
+
+# Demo
+.\.venv\Scripts\python.exe scripts\reset_demo.py
+.\.venv\Scripts\streamlit.exe run ui\streamlit_app.py
+</code></pre>
+<h2 id="appendix-b-artifact-index">Appendix B. Artifact index</h2>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contract and tests</td>
+<td><code>chain/contracts/ThreatRegistry.sol</code>, <code>chain/test/ThreatRegistry.test.ts</code></td>
+</tr>
+<tr>
+<td>Python package</td>
+<td><code>app/config.py</code>, <code>data.py</code>, <code>ml.py</code>, <code>evidence.py</code>, <code>chain.py</code>, <code>registry_onchain.py</code>, <code>registry_central.py</code>, <code>service.py</code>, <code>verify.py</code></td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td><code>ui/streamlit_app.py</code></td>
+</tr>
+<tr>
+<td>Scripts</td>
+<td><code>scripts/make_splits.py</code>, <code>train_models.py</code>, <code>evaluate_ml.py</code>, <code>make_fixtures.py</code>, <code>reset_demo.py</code>, <code>benchmark_systems.py</code>, <code>tamper_demo.py</code>, <code>make_figures.py</code></td>
+</tr>
+<tr>
+<td>Results</td>
+<td><code>experiments/results/*.json</code>, <code>*.csv</code>, <code>*.md</code></td>
+</tr>
+<tr>
+<td>Figures</td>
+<td><code>experiments/figures/fig_*.png/.pdf</code></td>
+</tr>
+<tr>
+<td>Tests</td>
+<td><code>tests/</code> (40 passing)</td>
+</tr>
+<tr>
+<td>Docs</td>
+<td><code>README.md</code>, <code>docs/interfaces.md</code>, <code>docs/data_card.md</code>, <code>docs/evaluation.md</code>, <code>docs/demo_script.md</code>, <code>models/model_card.md</code></td>
+</tr>
+<tr>
+<td>Slides / video</td>
+<td><code>docs/slides/</code>, <code>docs/demo/</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="appendix-c-safety-statement">Appendix C. Safety statement</h2>
+<p>No malware binaries were downloaded, stored, generated, unpacked or executed at any point. BODMAS <code>bodmas.npz</code> provides pre-extracted numerical feature vectors and <code>bodmas_metadata.csv</code> provides hash IDs, timestamps and family labels; the binaries archive was deliberately excluded. Raw features and metadata, trained model artefacts and runtime ledger state are gitignored and excluded from the submission. The system is a defensive classifier prototype evaluated offline on held-out research data and is not intended for operational malware scanning or automated blocking decisions.</p>
+<h2 id="appendix-d-ai-tool-use-disclosure">Appendix D. AI-tool-use disclosure</h2>
+<p>Generative AI assistance was used for code drafting and refactoring, test scaffolding, documentation/report drafting, slide and figure generation support, and consistency checks. All reported numbers were produced by the scripts in this repository and cross-checked against saved artifacts; the team is responsible for verifying correctness and adapting this disclosure and the team-name placeholders before submission.</p>
+</section>
+</body>
+</html>
