@@ -108,7 +108,7 @@ The contract, evidence schema and verifier checks are specified in [`docs/interf
 
 The current Streamlit interface is organized around sample inspection, detector outputs, registry actions, auditing and evaluation. The detector view visualizes each model's malicious probability against its frozen threshold and shows the 2-of-3 quorum projection. The Evaluation view complements these live views with saved detection, benchmark and security results.
 
-**Hosted showcase:** [Open the Evaluation dashboard](https://avr-forensic-ledger.streamlit.app/). It defaults to the saved-results view when trained model metadata is not provisioned. Live inference and chain actions require private data/model artifacts and a running RPC node.
+**Hosted showcase:** [Open the Evaluation dashboard](https://avr-forensic-ledger.streamlit.app/). It defaults to the saved-results view when trained model metadata is not provisioned. If Detect & Attest is opened without the BODMAS data and trained models, it shows a clearly labeled, read-only preview from saved fixture outputs; this is not live inference, and registry writes are disabled. Live inference and chain actions require the private data/model artifacts and a configured RPC node.
 
 <p align="center">
   <img src="docs/screenshots/dashboard-detect.png" alt="AVR Detect and Attest sample docket" width="49%">
@@ -245,7 +245,7 @@ For a live presentation, the Streamlit Community Cloud app can call a Hardhat no
 
 See [ngrok's Basic Auth policy](https://ngrok.com/docs/gateway/traffic-policy/actions/basic-auth) and [Streamlit's secrets management guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management). This does not transfer local BODMAS data or model artifacts to Streamlit Community Cloud; live detector inference still requires those files to be provisioned there. The saved Evaluation page does not require them.
 
-The RPC tunnel and credentials are only transport prerequisites. The current hosted app also lacks the ignored deployment JSON and compiled contract artifact, so it remains a read-only Evaluation showcase until those runtime inputs and the detector data/models are provisioned.
+The RPC tunnel and credentials are only transport prerequisites. The current hosted app also lacks the ignored deployment JSON and compiled contract artifact, so it remains a read-only showcase until those runtime inputs and the detector data/models are provisioned.
 
 ### Reproducing the evaluation artifacts
 

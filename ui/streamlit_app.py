@@ -43,6 +43,7 @@ from app import (  # noqa: E402
     chain,
     config,
     evidence,
+    ml as ml_core,
     registry_onchain,
     service,
     verify,
@@ -490,6 +491,63 @@ def fixture_options(fixtures: dict[str, Any]) -> tuple[list[int], dict[int, dict
     return rows, by_row
 
 
+def fixture_preview_analysis(
+    fixture: dict[str, Any],
+    metrics: dict[str, Any],
+) -> dict[str, Any]:
+    model_metrics = metrics["models"]
+    detections = []
+    for detector in config.DETECTORS:
+        detector_id = detector["detector_id"]
+        expected = fixture["expected_detections"][detector_id]
+        probability = float(expected["probability"])
+        threshold = float(model_metrics[detector_id]["threshold"])
+        verdict = int(expected["verdict"])
+        detections.append(
+            {
+                "detector_id": detector_id,
+                "display_name": detector["display_name"],
+                "model_id": detector["model_id"],
+                "account_index": detector["account_index"],
+                "probability": probability,
+                "p_malicious_bps": int(round(probability * 10000)),
+                "threshold": threshold,
+                "threshold_bps": int(round(threshold * 10000)),
+                "verdict": verdict,
+                "verdict_label": "malicious" if verdict else "benign",
+                "confidence_bps": int(round(max(probability, 1 - probability) * 10000)),
+            }
+        )
+
+    sample_hash = fixture["sample_hash"]
+    sample = {
+        "row_index": int(fixture["row_index"]),
+        "sample_hash": sample_hash,
+        "sha256": fixture.get("sha256", sample_hash),
+        "metadata_id": fixture.get("metadata_id", sample_hash),
+        "id_kind": fixture.get("id_kind", "sha256"),
+        "timestamp": fixture["timestamp"],
+        "family": fixture.get("family"),
+        "true_label": int(fixture["true_label"]),
+        "true_label_name": fixture["true_label_name"],
+    }
+    return {
+        "sample": sample,
+        "detections": detections,
+        "quorum": ml_core.summarize_quorum(detections),
+    }
+
+
+def live_inference_assets_available() -> bool:
+    required_paths = [
+        config.DATA_RAW / "bodmas.npz",
+        config.DATA_RAW / "bodmas_metadata.csv",
+        config.MODEL_META_PATH,
+        *(config.MODELS_DIR / detector["artifact"] for detector in config.DETECTORS),
+    ]
+    return all(path.is_file() for path in required_paths)
+
+
 def esc(value: Any) -> str:
     return html.escape(str(value), quote=True)
 
@@ -767,7 +825,15 @@ active_view = st.session_state["workspace_view"]
 
 if active_view == "detect":
     st.header("Detect & Attest")
-    st.caption("Run the frozen detectors, inspect their thresholded scores, and optionally record attestations.")
+    preview_mode = not live_inference_assets_available()
+    if preview_mode:
+        st.info(
+            "Read-only fixture preview: the detector outputs below are precomputed from the saved "
+            "BODMAS fixtures. This host does not have the feature dataset or trained models, so no "
+            "inference or registry writes are available."
+        )
+    else:
+        st.caption("Run the frozen detectors, inspect their thresholded scores, and optionally record attestations.")
 
     with st.container(border=True):
         section_heading("01", "Sample docket")
@@ -783,17 +849,29 @@ if active_view == "detect":
             )
         with scope_col:
             st.markdown(
-                '<div class="meta-note">Inference uses the pre-extracted static PE feature vector. '
-                'The ground-truth label and family are not sent to the detectors or stored on-chain.</div>',
+                '<div class="meta-note">'
+                + (
+                    "This fixture view uses saved probabilities; it does not run the detector models."
+                    if preview_mode
+                    else "Inference uses the pre-extracted static PE feature vector. "
+                    "The ground-truth label and family are not sent to the detectors or stored on-chain."
+                )
+                + "</div>",
                 unsafe_allow_html=True,
             )
 
         fx = fixture_by_row[row]
-        try:
-            analysis = service.analyze_sample(row)
-        except Exception as exc:
-            st.error(f"Detection failed: {exc}")
-            st.stop()
+        if preview_mode:
+            if not ml:
+                st.error("Saved model metrics are missing; the fixture preview cannot show detector thresholds.")
+                st.stop()
+            analysis = fixture_preview_analysis(fx, ml)
+        else:
+            try:
+                analysis = service.analyze_sample(row)
+            except Exception as exc:
+                st.error(f"Detection failed: {exc}")
+                st.stop()
 
         sample = analysis["sample"]
         sample_hash = sample["sample_hash"]
@@ -942,7 +1020,7 @@ if active_view == "detect":
             attest_clicked = st.button(
                 "Record three attestations",
                 type="primary",
-                disabled=(contract is None or any_onchain),
+                disabled=(preview_mode or contract is None or any_onchain),
                 key="attest_sample",
                 help="Runs all three detectors, writes canonical evidence files, and submits one transaction per detector account.",
                 width="stretch",
@@ -950,7 +1028,7 @@ if active_view == "detect":
         with central_col:
             central_clicked = st.button(
                 "Write centralized comparison",
-                disabled=False,
+                disabled=preview_mode,
                 key="central_attest_sample",
                 help="Writes the same analysis to the SQLite baseline, operated by one trusted writer.",
                 width="stretch",
