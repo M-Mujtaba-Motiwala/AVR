@@ -599,7 +599,8 @@ def sync_view_query() -> None:
     st.query_params["view"] = st.session_state["workspace_view"]
 
 
-query_view = st.query_params.get("view", "detect")
+default_view = "evaluation" if not config.MODEL_META_PATH.exists() else "detect"
+query_view = st.query_params.get("view", default_view)
 if query_view not in NAV_ITEMS:
     query_view = "detect"
 if st.session_state.get("workspace_view") != query_view:

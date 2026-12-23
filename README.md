@@ -108,6 +108,8 @@ The contract, evidence schema and verifier checks are specified in [`docs/interf
 
 The current Streamlit interface is organized around sample inspection, detector outputs, registry actions, auditing and evaluation. The detector view visualizes each model's malicious probability against its frozen threshold and shows the 2-of-3 quorum projection. The Evaluation view complements these live views with saved detection, benchmark and security results.
 
+**Hosted showcase:** [Open the Evaluation dashboard](https://avr-forensic-ledger.streamlit.app/). It defaults to the saved-results view when trained model metadata is not provisioned. Live inference and chain actions require private data/model artifacts and a running RPC node.
+
 <p align="center">
   <img src="docs/screenshots/dashboard-detect.png" alt="AVR Detect and Attest sample docket" width="49%">
   <img src="docs/screenshots/dashboard-registry.png" alt="AVR registry state and actions" width="49%">
