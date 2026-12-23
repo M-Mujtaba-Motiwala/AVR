@@ -20,12 +20,18 @@ models/*
 offchain/*
 !offchain/.gitkeep
 
-# --- Generated deployment config (recreate with chain/scripts/deploy.ts) ---
-deployments/localhost.json
+# --- Public hosted demo deployment config ---
 
 # --- Node / Hardhat ---
 chain/node_modules/
 chain/artifacts/
+!chain/artifacts/
+chain/artifacts/*
+!chain/artifacts/contracts/
+chain/artifacts/contracts/*
+!chain/artifacts/contracts/ThreatRegistry.sol/
+chain/artifacts/contracts/ThreatRegistry.sol/*
+!chain/artifacts/contracts/ThreatRegistry.sol/ThreatRegistry.json
 chain/cache/
 chain/coverage/
 chain/typechain-types/

@@ -1,0 +1,40 @@
+{
+  "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "chain_id": 31337,
+  "rpc_url": "http://127.0.0.1:8545",
+  "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "deployer_index": 0,
+  "deployment_tx": "0x91211e1e53e72ec45aac351bc7c9906cb5a509b696256b7d44ebfad3e95e8f2d",
+  "deployment_block": 1,
+  "deployment_gas_used": 1089412,
+  "deployment_latency_seconds": 0.1893389000033494,
+  "detectors": [
+    {
+      "slot": 0,
+      "detector_id": "lightgbm",
+      "model_id": "lightgbm-v1",
+      "display_name": "LightGBM",
+      "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "account_index": 1
+    },
+    {
+      "slot": 1,
+      "detector_id": "extratrees",
+      "model_id": "extratrees-v1",
+      "display_name": "ExtraTrees",
+      "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "account_index": 2
+    },
+    {
+      "slot": 2,
+      "detector_id": "logreg",
+      "model_id": "logreg-v1",
+      "display_name": "Logistic Regression",
+      "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+      "account_index": 3
+    }
+  ],
+  "unauthorized_account_index": 4,
+  "unauthorized_account": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+  "deployed_at": 1798036518
+}

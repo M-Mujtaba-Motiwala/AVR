@@ -9,6 +9,13 @@
 
 # Hardhat Build Artifacts
 /artifacts
+!/artifacts/
+artifacts/*
+!artifacts/contracts/
+artifacts/contracts/*
+!artifacts/contracts/ThreatRegistry.sol/
+artifacts/contracts/ThreatRegistry.sol/*
+!artifacts/contracts/ThreatRegistry.sol/ThreatRegistry.json
 
 # Hardhat compilation (v2) support directory
 /cache

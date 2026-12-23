@@ -243,9 +243,9 @@ For a live presentation, the Streamlit Community Cloud app can call a Hardhat no
    The app sends Basic Auth to the RPC endpoint. The URL and credentials are loaded from Streamlit secrets and must not be committed to Git. For local secret files, `.streamlit/secrets.toml` is gitignored.
 3. Use a fresh Hardhat node and deploy the contract before the demo. If the node restarts, its chain state is reset and the contract must be deployed again.
 
-See [ngrok's Basic Auth policy](https://ngrok.com/docs/gateway/traffic-policy/actions/basic-auth) and [Streamlit's secrets management guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management). This does not transfer local BODMAS data or model artifacts to Streamlit Community Cloud; live detector inference still requires those files to be provisioned there. The saved Evaluation page does not require them.
+See [ngrok's Basic Auth policy](https://ngrok.com/docs/gateway/traffic-policy/actions/basic-auth) and [Streamlit's secrets management guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management). The hosted demo includes the public deployment manifest and contract artifact, but not the local BODMAS data or trained model files. The authenticated tunnel enables registry access only; hosted detector inference remains a read-only fixture preview until those files are provisioned there. The saved Evaluation page does not require them.
 
-The RPC tunnel and credentials are only transport prerequisites. The current hosted app also lacks the ignored deployment JSON and compiled contract artifact, so it remains a read-only showcase until those runtime inputs and the detector data/models are provisioned.
+Keep the Hardhat node and ngrok agent running for the whole demo. The deployment manifest and contract artifact contain public contract metadata, not private keys; never expose the Hardhat RPC without Basic Auth because its default accounts are unlocked.
 
 ### Reproducing the evaluation artifacts
 
