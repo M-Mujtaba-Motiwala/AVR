@@ -245,6 +245,8 @@ For a live presentation, the Streamlit Community Cloud app can call a Hardhat no
 
 See [ngrok's Basic Auth policy](https://ngrok.com/docs/gateway/traffic-policy/actions/basic-auth) and [Streamlit's secrets management guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management). This does not transfer local BODMAS data or model artifacts to Streamlit Community Cloud; live detector inference still requires those files to be provisioned there. The saved Evaluation page does not require them.
 
+The RPC tunnel and credentials are only transport prerequisites. The current hosted app also lacks the ignored deployment JSON and compiled contract artifact, so it remains a read-only Evaluation showcase until those runtime inputs and the detector data/models are provisioned.
+
 ### Reproducing the evaluation artifacts
 
 With the Hardhat node running:
