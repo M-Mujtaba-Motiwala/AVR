@@ -16,7 +16,19 @@ class ChainError(RuntimeError):
 
 
 def _w3(rpc_url: str | None = None) -> Web3:
-    return Web3(Web3.HTTPProvider(rpc_url or config.RPC_URL, request_kwargs={"timeout": 30}))
+    request_kwargs: dict[str, Any] = {"timeout": 30}
+    username = config.RPC_AUTH_USERNAME
+    password = config.RPC_AUTH_PASSWORD
+    if username or password:
+        if not username or not password:
+            raise ChainError("RPC basic authentication requires both username and password.")
+        request_kwargs["auth"] = (username, password)
+    return Web3(
+        Web3.HTTPProvider(
+            rpc_url or config.RPC_URL,
+            request_kwargs=request_kwargs,
+        )
+    )
 
 
 def hex_to_bytes32(value: str | bytes) -> bytes:

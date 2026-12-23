@@ -33,6 +33,7 @@ chain/ignition/deployments/
 
 # --- Misc ---
 .env
+.streamlit/secrets.toml
 *.log
 .DS_Store
 Thumbs.db

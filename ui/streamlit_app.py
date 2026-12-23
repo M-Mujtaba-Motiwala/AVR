@@ -7,12 +7,33 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import sys
 import time
 from pathlib import Path
 from typing import Any
 
 import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
+
+
+def load_rpc_secrets() -> None:
+    try:
+        rpc_secrets = st.secrets.get("avr_rpc", {})
+    except StreamlitSecretNotFoundError:
+        return
+
+    for secret_key, env_key in (
+        ("url", "AVR_RPC_URL"),
+        ("username", "AVR_RPC_AUTH_USERNAME"),
+        ("password", "AVR_RPC_AUTH_PASSWORD"),
+    ):
+        value = rpc_secrets.get(secret_key)
+        if value is not None and not os.environ.get(env_key):
+            os.environ[env_key] = str(value)
+
+
+load_rpc_secrets()
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:

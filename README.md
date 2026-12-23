@@ -224,6 +224,25 @@ To reset to a clean state at any time (also redeploys a fresh contract):
 
 > The chain node must be running before `reset_demo.py`. If the node restarts, run `reset_demo.py` again because the old contract address no longer has code.
 
+### Temporary hosted dashboard with an authenticated ngrok RPC
+
+For a live presentation, the Streamlit Community Cloud app can call a Hardhat node running on the presenter's computer through an ngrok HTTPS endpoint. Keep the node and ngrok agent running for the whole demo. This is a temporary bridge, not a persistent deployment.
+
+1. Start the local Hardhat node and configure an ngrok endpoint for port `8545` with a **Basic Auth** traffic policy. Do not expose the node without authentication; Hardhat's default development accounts are unlocked.
+2. In the Streamlit Community Cloud app settings, add these secrets, replacing the values with the endpoint and credentials configured in ngrok:
+
+   ```toml
+   [avr_rpc]
+   url = "https://your-ngrok-domain.ngrok-free.app"
+   username = "your-rpc-username"
+   password = "your-long-random-rpc-password"
+   ```
+
+   The app sends Basic Auth to the RPC endpoint. The URL and credentials are loaded from Streamlit secrets and must not be committed to Git. For local secret files, `.streamlit/secrets.toml` is gitignored.
+3. Use a fresh Hardhat node and deploy the contract before the demo. If the node restarts, its chain state is reset and the contract must be deployed again.
+
+See [ngrok's Basic Auth policy](https://ngrok.com/docs/gateway/traffic-policy/actions/basic-auth) and [Streamlit's secrets management guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management). This does not transfer local BODMAS data or model artifacts to Streamlit Community Cloud; live detector inference still requires those files to be provisioned there. The saved Evaluation page does not require them.
+
 ### Reproducing the evaluation artifacts
 
 With the Hardhat node running:
